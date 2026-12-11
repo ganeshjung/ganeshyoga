@@ -24,9 +24,18 @@ type UseConfirmDialogArgs = {
     | ((isPending: boolean) => React.ReactElement<{ onClick: () => void }, string>)
   // trigger: React.ReactElement | ((isPending: boolean) => React.ReactElement)
   onSuccess?: (actionState: ActionState) => void
+  /** Focus the confirm button when the dialog opens, so Enter confirms instead of cancels. */
+  confirmOnEnter?: boolean
 }
 
-const useConfirmDialog = ({ title, description, action, trigger, onSuccess }: UseConfirmDialogArgs) => {
+const useConfirmDialog = ({
+  title,
+  description,
+  action,
+  trigger,
+  onSuccess,
+  confirmOnEnter = false,
+}: UseConfirmDialogArgs) => {
   const t = useTranslations("useConfirmDialog")
   if (!title) title = t("title")
   if (!description) description = t("description")
@@ -51,6 +60,7 @@ const useConfirmDialog = ({ title, description, action, trigger, onSuccess }: Us
   })
 
   const toastRef = useRef<string | number | null>(null)
+  const confirmButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (isPending) {
@@ -81,7 +91,13 @@ const useConfirmDialog = ({ title, description, action, trigger, onSuccess }: Us
 
   const dialog = (
     <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
-      <AlertDialogContent>
+      <AlertDialogContent
+        onOpenAutoFocus={(event) => {
+          if (!confirmOnEnter) return
+          event.preventDefault()
+          confirmButtonRef.current?.focus()
+        }}
+      >
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
@@ -90,7 +106,9 @@ const useConfirmDialog = ({ title, description, action, trigger, onSuccess }: Us
           <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
           <AlertDialogAction asChild>
             <form action={formAction}>
-              <Button type="submit">{t("confirm")}</Button>
+              <Button ref={confirmButtonRef} type="submit">
+                {t("confirm")}
+              </Button>
             </form>
           </AlertDialogAction>
         </AlertDialogFooter>

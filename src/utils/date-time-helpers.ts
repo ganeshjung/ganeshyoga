@@ -72,17 +72,15 @@ export const numberOfWeeksBetween = (fromDate: Date, toDate: Date) => {
   return weeks
 }
 
+// all dates with the given weekday from fromDate to toDate, both days inclusive (time of day is ignored)
 export const weekdaysInPeriod = (fromDate: Date, toDate: Date, weekdayIndex: number) => {
+  const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate())
+  const lastDay = startOfDay(toDate)
   const weekdayDate = new Date(fromDate)
-  const numberOfWeeks = numberOfWeeksBetween(fromDate, toDate)
-  const weekdayDates = []
-  for (let i = 0; i < numberOfWeeks; i++) {
-    weekdayDate.setDate(weekdayDate.getDate() + daysToNextWeekday(weekdayDate, weekdayIndex))
-    if (weekdayDate <= toDate) {
-      // weekdayDates.push(weekdayDate.getDate() + "/" + (weekdayDate.getMonth() + 1) + "/" + weekdayDate.getFullYear())
-      // weekdayDate.setMonth(weekdayDate.getMonth() + 1)
-      weekdayDates.push(weekdayDate.toString())
-    }
+  weekdayDate.setDate(weekdayDate.getDate() + daysToNextWeekday(weekdayDate, weekdayIndex))
+  const weekdayDates: string[] = []
+  while (startOfDay(weekdayDate) <= lastDay) {
+    weekdayDates.push(weekdayDate.toString())
     weekdayDate.setDate(weekdayDate.getDate() + 7)
   }
   return weekdayDates

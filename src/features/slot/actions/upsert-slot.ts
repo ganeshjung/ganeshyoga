@@ -11,7 +11,7 @@ import { getLocation } from "@/features/location/queries/get-location"
 import { getActiveOrganization } from "@/features/organization/queries/get-active-organization"
 import { redirect } from "@/i18n/navigation"
 import { prisma } from "@/lib/prisma"
-import { slotsGenerateDailyPath } from "@/paths"
+import { slotsGenerateDailyPath, slotsGenerateWeeklyPath } from "@/paths"
 import { getPlannerOrRedirect } from "../queries/get-planner-or-redirect"
 
 export const upsertSlot = async (
@@ -120,9 +120,9 @@ export const upsertSlot = async (
   revalidatePath(slotsGenerateDailyPath(courseId))
 
   if (id) {
-    revalidatePath(slotsGenerateDailyPath(courseId))
+    revalidatePath(slotsGenerateWeeklyPath(courseId))
     await setCookieByKey("toast", t("MESSAGE-Slot-updated"))
-    return redirect({ href: slotsGenerateDailyPath(courseId), locale: await getLocale() })
+    return redirect({ href: slotsGenerateWeeklyPath(courseId), locale: await getLocale() })
   }
   const actionState = toActionState("SUCCESS", t("SUCCESS-Slot-created"), undefined, { ...slot, isOwner: true })
 

@@ -10,7 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 // import { COURSE_ICONS } from "@/features/course/constants"
 import { Link } from "@/i18n/navigation"
-import { courseEditPath, coursePlanPath, slotsGenerateDailyPath } from "@/paths"
+import { courseEditPath, coursePlanPath, slotsGenerateWeeklyPath } from "@/paths"
 import { COURSE_ICONS, COURSE_STATUS_LABELS } from "../constants"
 import { CourseWithMetadata } from "../types"
 import { CourseDeleteButton } from "./course-delete-button"
@@ -46,7 +46,7 @@ const CourseItem = ({
 
   const slotGenerateButtonLarge = course.permissions.canUpdateCourse ? (
     <Button className="" variant="default" asChild>
-      <Link prefetch href={slotsGenerateDailyPath(course.id)}>
+      <Link prefetch href={slotsGenerateWeeklyPath(course.id)}>
         {t("go-to-slot-generator")}
       </Link>
     </Button>

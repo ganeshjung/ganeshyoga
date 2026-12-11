@@ -84,7 +84,8 @@
   "CourseList": {
     "PLACEHOLDER-Search-courses": "Suche nach Kursen ...",
     "newest": "Neuster",
-    "oldest": "Ältester"
+    "oldest": "Ältester",
+    "no-courses-found": "Keine Kurse gefunden"
   },
   "CourseSlotItem": {
     "hint": "Hinweis:",

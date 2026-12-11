@@ -19,6 +19,7 @@ const SlotDeleteButton = ({ id, onDeleteSlot }: SlotDeleteButtonProps) => {
       </Button>
     ),
     onSuccess: () => onDeleteSlot?.(id),
+    confirmOnEnter: true,
   })
   return (
     <>

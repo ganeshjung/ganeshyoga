@@ -1,6 +1,9 @@
-export const getBaseUrl = () => {
-  const environment = process.env.NODE_ENV
+// Production domain comes from NEXT_PUBLIC_BASE_URL in .env, e.g. NEXT_PUBLIC_BASE_URL=https://book.ganeshyoga.de
+// It is inlined at build time (also used in client components), so rebuild after changing it.
+const BASE_URL_PLACEHOLDER = "https://your-provided-domain.com"
 
-  const baseUrl = environment === "development" ? "http://localhost:3000" : `https://your-provided-domain.com`
-  return baseUrl
+export const getBaseUrl = () => {
+  if (process.env.NODE_ENV === "development") return "http://localhost:3000"
+
+  return (process.env.NEXT_PUBLIC_BASE_URL || BASE_URL_PLACEHOLDER).replace(/\/+$/, "")
 }

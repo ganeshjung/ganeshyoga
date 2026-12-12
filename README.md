@@ -179,11 +179,10 @@ FROM_EMAIL_ADDRESS="no-reply@app.your-provided-domain.de"
 
 # GBS configuration
 GBS_SINGLE_ORG="true"
+
+# Your domain, used for links in emails and the web app manifest (no trailing slash)
+NEXT_PUBLIC_BASE_URL="https://your-provided-domain.com"
 ```
-
-### Fill in your domain address to src/utils/url.ts
-
-<your-provided-domain>
 
 ### Install node_modules and prisma/generated
 
@@ -208,13 +207,12 @@ npx prisma7 db push
 npm run prisma-seed
 ```
 
-### Replace Email-link domain in /src
+### Set your domain for links in emails and the web app manifest
+
+Add your domain to `.env` (no trailing slash). It is built into the app, so run `npm run build` again after changing it:
 
 ```
-vi src/utils/url.ts
-
-https://your-provided-domain.com => your domain name
-
+NEXT_PUBLIC_BASE_URL="https://your-provided-domain.com"
 ```
 
 ### Build the nextjs production server

@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next"
 import { getTranslations } from "next-intl/server"
 import { routing } from "@/i18n/routing"
+import { getBaseUrl } from "@/utils/url"
 
 const manifest = async (): Promise<MetadataRoute.Manifest> => {
   const t = await getTranslations({
@@ -10,7 +11,7 @@ const manifest = async (): Promise<MetadataRoute.Manifest> => {
 
   return {
     name: t("Ganeshyoga Booking System (GBS)"),
-    start_url: "https://your-provided-domain.com",
+    start_url: getBaseUrl(),
     theme_color: "#72fa78",
   }
 }

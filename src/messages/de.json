@@ -834,11 +834,10 @@
   "WelcomeAfterRegistrationPage": {
     "welcome-text": "Willkommen {username}",
     "you-have-successfully-verified": "Du hast Deine Email <b>{email}</b> verifiziert und bist jetzt erfolgreich bei <b>{organization}</b> registriert und angemeldet.",
-    "if-you-are-interested-in-yogateacher-training": "Falls Du vor Allem an der Buchung Deiner <b>Yogalehrer-Ausbildung</b> interessiert bist, benutze bitte den folgenden direkten Link:",
-    "the-whole-program-menu-item": "Das gesamte Programm von <b>{organization}</b> kannst Du unter folgendem Menüpunkt buchen:",
-    "after-successful-booking-mybooking-menu-item": "Nach einer erfolgreichen Buchung findest Du Deine Buchungsdaten unter dem Menüpunkt:",
     "we-hope-to-see-you": "Wir hoffen, Dich bald bei uns begrüßen zu dürfen!",
-    "book-events": "Zur Yogalehrer-Ausbildung!"
+    "book-text": "Über die Schaltfläche unten kommst Du direkt zur Buchung.",
+    "book-now": "Jetzt buchen",
+    "my-bookings-text": "Nach einer erfolgreichen Buchung findest Du Deine Buchungsdaten unter dem Menüpunkt <b>Meine Buchungen</b>."
   },
   "EmailInvitationText": {
     "subject": "Einladung zu {organization}",

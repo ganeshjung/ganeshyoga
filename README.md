@@ -455,6 +455,7 @@ Only one server can use port 3000. Locally, stop either `npm run dev` or the PM2
 
 | Version | Change |
 | ------- | ------ |
+| GBS-0016 | welcome page after registration with one button (chosen slot, else Kurse buchen) instead of three links, like the welcome email |
 | GBS-0015 | email texts editable per studio under Studio verwalten > E-Mails (Tiptap editor, table `EmailContent`, default texts from `src/messages`); one layout for all system emails; slot notifications split into updated/rescheduled/cancelled, show start and end time; welcome email with one button (chosen slot, else Kurse buchen) instead of three links |
 | GBS-0014 | a slot opened from outside (e.g. the goa snippet) is kept through sign-in, sign-up, email verification (code and link) and password forgot/reset; password reset page fixed (its link returned 404) |
 | GBS-0011 | renamed the installation from gbs-self-hosting/gbs-app/gbs to `ganeshyoga`: package name, project folder, VPS folder `~/ganeshyoga`, PM2 app `ganeshyoga`, Nginx site `ganeshyoga` |

@@ -1,22 +1,26 @@
 import { getTranslations } from "next-intl/server"
+import { SearchParams } from "nuqs"
+import { searchParamsCache } from "@/app/[locale]/(gaa)/book-slot/_nuqs/search-params"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { getAuth } from "@/features/auth/actions/get-auth"
 import { getActiveOrganization } from "@/features/organization/queries/get-active-organization"
 import { Link } from "@/i18n/navigation"
-import { slotsEventsPath } from "@/paths"
-import { MenuNavItemsServer } from "../../_navigation/menu-nav-items-server"
+import { slotBookPath, slotsPath } from "@/paths"
 
-const WelcomeAfterRegistrationPage = async () => {
+type WelcomeAfterRegistrationPageProps = {
+  searchParams: Promise<SearchParams>
+}
+
+const WelcomeAfterRegistrationPage = async ({ searchParams }: WelcomeAfterRegistrationPageProps) => {
   const t = await getTranslations("WelcomeAfterRegistrationPage")
   const { user } = await getAuth()
   const organization = await getActiveOrganization()
-  const navItems = await MenuNavItemsServer()
-  const bookCoursesNavItem = navItems[1]
-  const myBookingsNavItem = navItems[2]
+  const { slotId } = await searchParamsCache.parse(searchParams)
 
-  // console.log(`in WelcomeAfterRegistrationPage: username=${user ? user.username : "Hugo"}`)
+  // one link, like the welcome email: the chosen slot, else "Kurse buchen"
+  const bookingHref = slotId ? slotBookPath(slotId) : slotsPath()
 
   return (
     <div className="flex-1 flex flex-col justify-center items-center">
@@ -32,37 +36,17 @@ const WelcomeAfterRegistrationPage = async () => {
           })}
         </div>
         <Separator className="mt-2" />
-        <div className="text-muted-foreground">
-          {t.rich("if-you-are-interested-in-yogateacher-training", {
-            b: (chunks) => <span className="font-extrabold forground-color: text-green-900">{chunks}</span>,
-          })}
-        </div>
-        <Button className="text-sm" variant={"default"}>
-          <Link prefetch href={slotsEventsPath()}>
-            {t("book-events")}
+        <div className="text-muted-foreground">{t("book-text")}</div>
+        <Button className="text-sm" variant={"default"} asChild>
+          <Link prefetch href={bookingHref}>
+            {t("book-now")}
           </Link>
         </Button>
         <Separator className="mb-2 mt-2" />
-
         <div className="text-muted-foreground">
-          {t.rich("the-whole-program-menu-item", {
-            organization: organization?.name ? organization.name : "suppressed",
+          {t.rich("my-bookings-text", {
             b: (chunks) => <span className="font-bold">{chunks}</span>,
           })}
-
-          <Link className="flex gap-2 mt-2 font-bold" href={bookCoursesNavItem.href}>
-            {bookCoursesNavItem.icon} <span>{bookCoursesNavItem.title}</span>
-          </Link>
-        </div>
-        <div className="text-muted-foreground">
-          {t.rich("after-successful-booking-mybooking-menu-item", {
-            organization: organization?.name ? organization.name : "suppressed",
-            b: (chunks) => <span className="font-bold">{chunks}</span>,
-          })}
-          <Link className="flex gap-2 mt-2 font-bold" href={myBookingsNavItem.href}>
-            {myBookingsNavItem.icon}
-            <span>{myBookingsNavItem.title}</span>
-          </Link>
         </div>
         <Separator className="mb-2 mt-2" />
         <div className="text-muted-foreground font-bold text-lg">{t("we-hope-to-see-you", {})}</div>

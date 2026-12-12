@@ -68,6 +68,9 @@ export const mybookingCancelPath = (bookingId: string) => `/mybookings/${booking
 export const mybookingPath = (bookingId: string) => `/mybookings/${bookingId}`
 export const bookingDetailPath = (bookingId: string) => `/mybookings/${bookingId}/update`
 
-export const welcomeAfterRegistrationPath = () => `/onboarding/welcome-after-registration`
+export const welcomeAfterRegistrationPath = (slotId?: string) =>
+  slotId && slotId.length > 0
+    ? `/onboarding/welcome-after-registration?slotId=${slotId}`
+    : `/onboarding/welcome-after-registration`
 
 export const attachmentDownloadPath = (attachmentId: string) => `/api/aws/s3/attachments/${attachmentId}`

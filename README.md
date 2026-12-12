@@ -389,7 +389,7 @@ The “Both” Strategy (Recommended for Docker Users): A very common and powerf
 PM2 is easily integrated into an automated deployment pipeline (CI/CD). Instead of manually running git pull and pm2 reload on your server, you can use tools like GitHub Actions or Jenkins.
 
 A typical deployment script in your CI/CD pipeline might look like this:
-
+```
 #!/bin/bash
 # deploy.sh
 
@@ -405,6 +405,7 @@ npm install --production
 # 4. Reload the application with PM2
 # This will perform a zero-downtime reload
 pm2 reload ecosystem.config.js --env production
+```
 
 In your GitHub Actions workflow, you would have a “Deploy” step that uses SSH to run this deploy.sh script on your server after your tests have passed. The pm2 reload command is the key, as it updates the application without any downtime for your users.
 

@@ -5,7 +5,7 @@ import { getBaseUrl } from "@/utils/url"
 
 const PASSWORD_RESET_TOKEN_LIFETIME_MS = 1000 * 60 * 60 * 2 // 2 hours
 
-export const generatePasswordResetLink = async (userId: string) => {
+export const generatePasswordResetLink = async (userId: string, slotId?: string) => {
   await prisma.passwordResetToken.deleteMany({
     where: {
       userId,
@@ -22,7 +22,8 @@ export const generatePasswordResetLink = async (userId: string) => {
     },
   })
   const pageUrl = getBaseUrl() + passwordResetPath()
-  const passwordResetLink = pageUrl + `/${tokenId}`
+  // slotId: after the reset the user signs in and lands on that slot
+  const passwordResetLink = pageUrl + `/${tokenId}` + (slotId ? `?slotId=${slotId}` : "")
 
   return passwordResetLink
 }

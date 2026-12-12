@@ -12,7 +12,7 @@ type EmailVerificationPageProps = {
 }
 const EmailVerificationPage = async ({ searchParams }: EmailVerificationPageProps) => {
   const t = await getTranslations("EmailVerificationPage")
-  // const parsedSearchParams = await searchParamsCache.parse(searchParams)
+  const parsedSearchParams = await searchParamsCache.parse(searchParams)
   const { user } = await getAuth()
   return (
     <div className="flex-1 flex flex-col justify-center items-center">
@@ -22,8 +22,8 @@ const EmailVerificationPage = async ({ searchParams }: EmailVerificationPageProp
         className="w-full max-w-105 animate-fade-from-top"
         content={
           <div className="flex flex-col gap-y-2">
-            <EmailVerificationForm searchParams={await searchParamsCache.parse(searchParams)} />
-            {!user?.emailVerified ? <EmailVerificationResendForm /> : null}
+            <EmailVerificationForm searchParams={parsedSearchParams} />
+            {!user?.emailVerified ? <EmailVerificationResendForm slotId={parsedSearchParams.slotId} /> : null}
           </div>
         }
       />

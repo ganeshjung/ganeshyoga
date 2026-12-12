@@ -5,6 +5,7 @@ import { ActionState, fromErrorToActionState, toActionState } from "@/components
 import { deleteSessionCookie, setSessionCookie } from "@/features/auth/utils/session-cookie"
 import { getActiveMembership } from "@/features/membership/queries/get-active-membership"
 import { verifyPasswordHash } from "@/features/password/utils/hash-and-verify"
+import { toSlotId } from "@/features/slot/utils/to-slot-id"
 import { redirect } from "@/i18n/navigation"
 import { createSession, invalidateSession } from "@/lib/lucia"
 import { prisma } from "@/lib/prisma"
@@ -24,7 +25,7 @@ export const signIn = async (_actionState: ActionState, formData: FormData) => {
       .string()
       .min(6, { message: t("MESSAGE-Password-length-at-least-6-characters") })
       .max(191),
-    slotId: z.string(),
+    slotId: z.string().optional().transform(toSlotId),
   })
   let outerSlotId = ""
   try {

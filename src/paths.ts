@@ -6,9 +6,16 @@ export const signInPath = (slotId?: string) => (slotId && slotId.length > 0 ? `/
 
 export const emailVerificationPath = (slotId?: string) =>
   slotId && slotId.length > 0 ? `/email-verification?slotId=${slotId}` : "/email-verification"
+// link in the verification email, handled by src/app/api/email-verification/route.ts
+export const emailVerificationLinkPath = (userId: string, email: string, code: string, slotId?: string) => {
+  const params = new URLSearchParams({ id: userId, email, code })
+  if (slotId && slotId.length > 0) params.set("slotId", slotId)
+  return `/api/email-verification?${params.toString()}`
+}
 export const emailInvitationPath = () => "/email-invitation"
 
-export const passwordForgotPath = () => "/password-forgot"
+export const passwordForgotPath = (slotId?: string) =>
+  slotId && slotId.length > 0 ? `/password-forgot?slotId=${slotId}` : "/password-forgot"
 export const passwordResetPath = () => "/password-reset"
 
 export const accountProfilePath = () => "/account/profile"

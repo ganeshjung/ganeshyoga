@@ -11,9 +11,10 @@ import { passwordReset } from "../actions/password-reset"
 
 type PasswordResetFormProps = {
   tokenId: string
+  slotId?: string
 }
 
-const PasswordResetForm = ({ tokenId }: PasswordResetFormProps) => {
+const PasswordResetForm = ({ tokenId, slotId = "" }: PasswordResetFormProps) => {
   const t = useTranslations("PasswordResetForm")
   const [actionState, action] = useActionState(passwordReset.bind(null, tokenId), EMPTY_ACTION_STATE)
   return (
@@ -33,6 +34,8 @@ const PasswordResetForm = ({ tokenId }: PasswordResetFormProps) => {
         defaultValue={actionState.payload?.get("confirmPassword") as string}
       />
       <FieldError actionState={actionState} name="confirmPassword" />
+
+      <input type="hidden" name="slotId" value={slotId} />
 
       <SubmitButton label={t("reset-password")} />
     </Form>

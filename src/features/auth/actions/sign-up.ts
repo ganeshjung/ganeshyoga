@@ -6,10 +6,11 @@ import { getLocale, getTranslations } from "next-intl/server"
 import { z } from "zod"
 import { ActionState, fromErrorToActionState, toActionState } from "@/components/form/utils/to-action-state"
 import { hashPassword } from "@/features/password/utils/hash-and-verify"
+import { toSlotId } from "@/features/slot/utils/to-slot-id"
 import { redirect } from "@/i18n/navigation"
 import { createSession } from "@/lib/lucia"
 import { prisma } from "@/lib/prisma"
-import { slotBookPath, slotsPath } from "@/paths"
+import { emailVerificationLinkPath, slotBookPath, slotsPath } from "@/paths"
 import { generateRandomToken } from "@/utils/crypto"
 import { getBaseUrl } from "@/utils/url"
 import { sendEmailVerification } from "../emails/send-email-verification"
@@ -34,7 +35,7 @@ export const signUp = async (_actionState: ActionState, formData: FormData) => {
       .string()
       .min(6, { message: t("MESSAGE-Password-length-at-least-6-characters") })
       .max(191),
-    slotId: z.string(),
+    slotId: z.string().optional().transform(toSlotId),
     // confirmPassword: z.string().min(6).max(191),
   })
   // .superRefine(({ password, confirmPassword }, ctx) => {
@@ -85,8 +86,7 @@ export const signUp = async (_actionState: ActionState, formData: FormData) => {
     ])
 
     const verificationCode = await generateEmailVerificationCode(user.id, email)
-    const verificationLink =
-      getBaseUrl() + `/api/email-verification?id=${user.id}&email=${user.email}&code=${verificationCode}`
+    const verificationLink = getBaseUrl() + emailVerificationLinkPath(user.id, user.email, verificationCode, slotId)
     await sendEmailVerification(user.username, user.email, verificationLink, verificationCode)
 
     const sessionToken = generateRandomToken()

@@ -12,15 +12,16 @@ type SignUpPageProps = {
 
 const SignUpPage = async ({ searchParams }: SignUpPageProps) => {
   const t = await getTranslations("SignUpPage")
+  const parsedSearchParams = await searchParamsCache.parse(searchParams)
   return (
     <div className="flex-1 flex flex-col justify-center items-center">
       <CardCompact
         title={t("title")}
         description={t("description")}
         className="w-full max-w-105 animate-fade-from-top"
-        content={<SignUpForm searchParams={await searchParamsCache.parse(searchParams)} />}
+        content={<SignUpForm searchParams={parsedSearchParams} />}
         footer={
-          <Link className="text-sm text-muted-foreground" href={signInPath()}>
+          <Link className="text-sm text-muted-foreground" href={signInPath(parsedSearchParams.slotId)}>
             {t("have-an-account")}
           </Link>
         }

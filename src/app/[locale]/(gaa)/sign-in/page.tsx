@@ -19,13 +19,13 @@ const SignInPage = async ({ searchParams }: SignInPageProps) => {
         title={t("title")}
         description={t("description")}
         className="w-full max-w-105 animate-fade-from-top"
-        content={<SignInForm searchParams={await searchParamsCache.parse(searchParams)} />}
+        content={<SignInForm searchParams={parsedSearchParams} />}
         footer={
           <div className="flex-1 flex justify-between">
             <Link className="text-sm text-muted-foreground" href={signUpPath(parsedSearchParams.slotId)}>
               {t("no-account-yet")}
             </Link>
-            <Link className="text-sm text-muted-foreground" href={passwordForgotPath()}>
+            <Link className="text-sm text-muted-foreground" href={passwordForgotPath(parsedSearchParams.slotId)}>
               {t("forgot-password")}
             </Link>
           </div>

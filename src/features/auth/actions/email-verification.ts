@@ -6,6 +6,7 @@ import { ActionState, fromErrorToActionState, toActionState } from "@/components
 import { setSessionCookie } from "@/features/auth/utils/session-cookie"
 import { isSingleOrganizationMode } from "@/features/configuration/queries/is-single-organization-mode"
 import { getSingleOrganization } from "@/features/organization/queries/get-single-organization"
+import { toSlotId } from "@/features/slot/utils/to-slot-id"
 import { redirect } from "@/i18n/navigation"
 import { createSession } from "@/lib/lucia"
 import { prisma } from "@/lib/prisma"
@@ -17,7 +18,7 @@ import { validateEmailVerificationCode } from "../utils/validate-email-verificat
 
 const emailVerificationSchema = z.object({
   code: z.string().length(8),
-  slotId: z.string(),
+  slotId: z.string().optional().transform(toSlotId),
 })
 
 export const emailVerification = async (_actionState: ActionState, formData: FormData) => {
@@ -53,6 +54,7 @@ export const emailVerification = async (_actionState: ActionState, formData: For
         username: user.username,
         organizationName: organization ? organization.name : "",
         email: user ? user.email : "",
+        slotId,
       })
     }
 

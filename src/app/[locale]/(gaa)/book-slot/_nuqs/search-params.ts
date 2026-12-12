@@ -1,9 +1,15 @@
-import { createSearchParamsCache, parseAsString } from "nuqs/server"
+import { createParser, createSearchParamsCache } from "nuqs/server"
+import { toSlotId } from "@/features/slot/utils/to-slot-id"
 
-export const slotIdParser = parseAsString.withDefault("").withOptions({
-  shallow: false,
-  clearOnDefault: false,
+export const slotIdParser = createParser({
+  parse: (value: string) => toSlotId(value) || null,
+  serialize: (value: string) => value,
 })
+  .withDefault("")
+  .withOptions({
+    shallow: false,
+    clearOnDefault: false,
+  })
 
 export const searchParamsCache = createSearchParamsCache({
   slotId: slotIdParser,

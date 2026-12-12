@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server"
 import { z } from "zod"
 import { setCookieByKey } from "@/actions/cookies"
 import { ActionState, fromErrorToActionState, toActionState } from "@/components/form/utils/to-action-state"
+import { toSlotId } from "@/features/slot/utils/to-slot-id"
 import { redirect } from "@/i18n/navigation"
 import { prisma } from "@/lib/prisma"
 import { signInPath } from "@/paths"
@@ -74,5 +75,6 @@ export const passwordReset = async (tokenId: string, _actionState: ActionState, 
   }
   await setCookieByKey("toast", t("SUCCESS-Successfully-reset-password"))
 
-  return redirect({ href: signInPath(), locale: await getLocale() })
+  // back to sign-in; with a slotId the sign-in then continues to that slot
+  return redirect({ href: signInPath(toSlotId(formData.get("slotId") as string)), locale: await getLocale() })
 }

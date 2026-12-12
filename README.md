@@ -432,6 +432,7 @@ Only one server can use port 3000. Locally, stop either `npm run dev` or the PM2
 
 | Version | Change |
 | ------- | ------ |
+| GBS-0014 | a slot opened from outside (e.g. the goa snippet) is kept through sign-in, sign-up, email verification (code and link) and password forgot/reset; password reset page fixed (its link returned 404) |
 | GBS-0011 | renamed the installation from gbs-self-hosting/gbs-app/gbs to `ganeshyoga`: package name, project folder, VPS folder `~/ganeshyoga`, PM2 app `ganeshyoga`, Nginx site `ganeshyoga` |
 | GBS-0010 | README rewritten; nginx scripts fixed (certificate renewal hooks, existing site link, repo URL); PM2 config of the VPS versioned in `self-hosting/ecosystem.config.js`; unfinished `04_run-nextjs-standalone-webapp.sh` removed |
 | GBS-0009 | `self-hosting/06_deploy-release.sh`: build locally, deploy releases to the VPS, rollback |

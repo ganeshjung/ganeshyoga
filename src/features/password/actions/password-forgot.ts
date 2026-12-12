@@ -2,6 +2,7 @@
 import { getTranslations } from "next-intl/server"
 import { z } from "zod"
 import { ActionState, fromErrorToActionState, toActionState } from "@/components/form/utils/to-action-state"
+import { toSlotId } from "@/features/slot/utils/to-slot-id"
 import { prisma } from "@/lib/prisma"
 import { sendEmailPasswordReset } from "../emails/send-email-password-reset"
 import { generatePasswordResetLink } from "../utils/generate-password-reset-link"
@@ -26,7 +27,7 @@ export const passwordForgot = async (_actionState: ActionState, formData: FormDa
       return toActionState("ERROR", t("ERROR-Incorrect-email"), formData)
     }
 
-    const passwordResetLink = await generatePasswordResetLink(user.id)
+    const passwordResetLink = await generatePasswordResetLink(user.id, toSlotId(formData.get("slotId") as string))
 
     await sendEmailPasswordReset(user.username, user.email, passwordResetLink)
   } catch (error) {

@@ -46,7 +46,7 @@ export const updateSlot = async (id: string, _actionState: ActionState, formData
       },
       include: {
         course: {
-          select: { title: true },
+          select: { title: true, organizationId: true },
         },
       },
     })
@@ -148,6 +148,7 @@ export const updateSlot = async (id: string, _actionState: ActionState, formData
         slotLabel: { courseTitle: slot.course.title, occurDate: oldOccurDate, endDate: oldEndDate },
         bookers: bookers,
         majorUpdate: slotMajorUpdate,
+        organizationId: slot.course.organizationId,
       })
     }
   } catch (error) {

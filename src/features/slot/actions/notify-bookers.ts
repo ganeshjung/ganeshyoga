@@ -31,10 +31,12 @@ export type notifyBookersArgs = {
   bookers: BookerAddressData[]
   majorUpdate?: SlotMajorUpdate
   studioCancelAction?: SlotStudioCancelAction
+  // studio of the slot: its email texts are used
+  organizationId?: string
 }
 
 export const notifyBookers = async (args: notifyBookersArgs) => {
-  const { slotLabel, bookers, majorUpdate, studioCancelAction } = args
+  const { slotLabel, bookers, majorUpdate, studioCancelAction, organizationId } = args
 
   bookers.map(async (booker) => {
     // console.log(
@@ -45,6 +47,7 @@ export const notifyBookers = async (args: notifyBookersArgs) => {
       bookerAddressData: { bookingId: booker.bookingId, username: booker.username, email: booker.email },
       majorUpdate,
       studioCancelAction,
+      organizationId,
     })
   })
 }

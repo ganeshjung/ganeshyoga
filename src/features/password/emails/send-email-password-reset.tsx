@@ -1,12 +1,10 @@
-import { getLocale } from "next-intl/server"
-import EmailPasswordReset from "@/emails/password/email-password-reset"
-import { fromEmailAddress, resend } from "@/lib/resend"
+import { sendSystemEmail } from "@/features/email-content/emails/send-system-email"
 
 export const sendEmailPasswordReset = async (username: string, email: string, passwordResetLink: string) => {
-  return await resend.emails.send({
-    from: fromEmailAddress(),
+  return await sendSystemEmail({
+    type: "password-reset",
     to: email,
-    subject: "Password Reset from GBS (Ganeshyoga Booking System)",
-    react: <EmailPasswordReset toName={username} url={passwordResetLink} locale={await getLocale()} />,
+    variables: { username },
+    links: { resetLink: passwordResetLink },
   })
 }

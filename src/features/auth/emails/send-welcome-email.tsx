@@ -1,7 +1,5 @@
-import { getLocale } from "next-intl/server"
-import WelcomeEmail from "@/emails/auth/email-welcome"
-import { fromEmailAddress, resend } from "@/lib/resend"
-import { slotBookPath, slotsEventsPath } from "@/paths"
+import { sendSystemEmail } from "@/features/email-content/emails/send-system-email"
+import { slotBookPath, slotsPath } from "@/paths"
 import { getBaseUrl } from "@/utils/url"
 
 type sendWelcomeEmailArgs = {
@@ -13,24 +11,13 @@ type sendWelcomeEmailArgs = {
 export const sendWelcomeEmail = async (args: sendWelcomeEmailArgs) => {
   const { username, organizationName, email, slotId = undefined } = args
 
-  console.log(`in sendWelcomeEmail: username=${username}`)
-  let eventsBookingLink: string
-  if (!slotId) {
-    eventsBookingLink = getBaseUrl() + slotsEventsPath()
-  } else eventsBookingLink = getBaseUrl() + slotBookPath(slotId)
+  // one link: the slot chosen before sign-up (e.g. from the goa snippet), else "Kurse buchen"
+  const bookingLink = getBaseUrl() + (slotId ? slotBookPath(slotId) : slotsPath())
 
-  return await resend.emails.send({
-    from: fromEmailAddress(),
+  return await sendSystemEmail({
+    type: "welcome",
     to: email,
-    subject: `Welcome Email to ${username}(${email}) from Ganeshyoga Booking System (GBS)`,
-    react: (
-      <WelcomeEmail
-        username={username}
-        organizationName={organizationName}
-        email={email}
-        url={eventsBookingLink}
-        locale={await getLocale()}
-      />
-    ),
+    variables: { username, email, ...(organizationName ? { organization: organizationName } : {}) },
+    links: { bookingLink },
   })
 }

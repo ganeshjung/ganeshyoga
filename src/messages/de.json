@@ -252,7 +252,8 @@
     "former": "vorher",
     "we-regret-that-we-had-to-cancel-this-slot-from-studio-side": "Leider mussten wir diese Kurseinheit von Studio-Seite aus absagen (Begründung: siehe unten). Wir bedauern dies sehr und hoffen, dass das für Dich nicht zu ärgerlich ist.",
     "all-information-on-your-actual-bookings": "Die genauen Änderungen der Kurseinheit findest Du unter dem Menüpunkt 'Meine Buchungen' im Ganeshyoga Buchungssystem (GBS)",
-    "go-to-my-bookings": "Gehe zu 'Meine Buchungen'"
+    "go-to-my-bookings": "Gehe zu 'Meine Buchungen'",
+    "new-date": "Neuer Termin: <b>{newSlotDate}</b>"
   },
   "EmailInvitationPage": {
     "title": "Einladung dem Studio beizutreten",
@@ -261,18 +262,17 @@
   "EmailPasswordResetText": {
     "greeting": "Hallo",
     "you-have-requested-to-reset": "Du möchtest Dein Passwort zurücksetzen. Drücke auf die Schaltfläche unten, um Dein Passwort zurückzusetzen.",
-    "reset-password": "Passwort zurücksetzen"
+    "reset-password": "Passwort zurücksetzen",
+    "subject": "Passwort zurücksetzen bei {organization}"
   },
   "EmailWelcomeText": {
     "welcome-text": "Willkommen {username}",
     "you-have-successfully-verified": "Du bist jetzt unter Deiner Email <b>{email}</b> bei <b>{organization}</b> registriert.",
-    "if-you-are-interested-in-yogateacher-training": "Falls Du vor Allem an der Buchung Deiner <b>Yogalehrer-Ausbildung</b> interessiert bist, benutze bitte den folgenden direkten Link:",
-    "the-whole-program-menu-item": "Das gesamte Programm von <b>{organization}</b> kannst Du unter folgendem Menüpunkt in der App buchen:",
-    "after-successful-booking-mybooking-menu-item": "Nach einer erfolgreichen Buchung findest Du Deine Buchungsdaten unter dem Menüpunkt in der App:",
     "we-hope-to-see-you": "Wir hoffen, Dich bald bei uns begrüßen zu dürfen!",
-    "book-events": "Zur Yogalehrer-Ausbildung!",
-    "book-courses": "Kurse buchen",
-    "my-bookings": "Meine Buchungen"
+    "subject": "Willkommen bei {organization}, {username}",
+    "book-text": "Über die Schaltfläche unten kommst Du direkt zur Buchung.",
+    "book-now": "Jetzt buchen",
+    "my-bookings-text": "Nach einer erfolgreichen Buchung findest Du Deine Buchungsdaten in der App unter <b>Meine Buchungen</b>."
   },
   "emailVerification": {
     "ERROR-Invalid-or-expired-code": "Ungültiger oder abgelaufener Code."
@@ -518,7 +518,8 @@
     "credentials": "Zugangsdaten",
     "instructors": "Trainer*innen",
     "invitations": "Einladungen",
-    "locations": "Standorte"
+    "locations": "Standorte",
+    "emails": "E-Mails"
   },
   "Pagination": {
     "next": "vor",
@@ -838,5 +839,107 @@
     "after-successful-booking-mybooking-menu-item": "Nach einer erfolgreichen Buchung findest Du Deine Buchungsdaten unter dem Menüpunkt:",
     "we-hope-to-see-you": "Wir hoffen, Dich bald bei uns begrüßen zu dürfen!",
     "book-events": "Zur Yogalehrer-Ausbildung!"
+  },
+  "EmailInvitationText": {
+    "subject": "Einladung zu {organization}",
+    "text": "Hallo Yogi, {inviter} hat Dich zu <b>{organization}</b> eingeladen. Klicke auf die Schaltfläche unten, um die Einladung anzunehmen.",
+    "accept-invitation": "Einladung annehmen"
+  },
+  "EmailContentsPage": {
+    "title": "E-Mails",
+    "description": "Texte der E-Mails, die das System an Deine Kunden verschickt",
+    "type": "E-Mail",
+    "status": "Stand",
+    "customized": "angepasst",
+    "default": "Standard",
+    "edit": "Bearbeiten",
+    "ERROR-organization-not-found": "Studio nicht gefunden"
+  },
+  "EmailContentTypes": {
+    "email-verification": "E-Mail bestätigen",
+    "email-verification-description": "nach der Registrierung, enthält den Bestätigungscode",
+    "welcome": "Willkommen",
+    "welcome-description": "nach der Bestätigung der E-Mail-Adresse",
+    "password-reset": "Passwort zurücksetzen",
+    "password-reset-description": "nach „Passwort vergessen“ und beim Ändern des Passworts",
+    "invitation": "Einladung ins Studio",
+    "invitation-description": "wenn ein Admin jemanden ins Studio einlädt",
+    "slot-updated": "Termin geändert",
+    "slot-updated-description": "an die Buchenden, wenn sich ein Termin ändert, die Zeiten aber gleich bleiben",
+    "slot-times-changed": "Termin verschoben",
+    "slot-times-changed-description": "an die Buchenden, wenn sich Beginn oder Ende eines Termins ändern",
+    "slot-cancelled": "Termin abgesagt",
+    "slot-cancelled-description": "an die Buchenden, wenn das Studio einen Termin absagt"
+  },
+  "EmailContentVariables": {
+    "username": "Name",
+    "email": "E-Mail-Adresse",
+    "organization": "Studioname",
+    "code": "Bestätigungscode",
+    "inviter": "Einladende Person",
+    "courseTitle": "Kurstitel",
+    "slotDate": "Termin",
+    "newSlotDate": "Neuer Termin",
+    "cancelReason": "Absagegrund",
+    "verificationLink": "Bestätigungslink",
+    "bookingLink": "Zur Buchung",
+    "myBookingsLink": "Meine Buchungen",
+    "resetLink": "Passwort zurücksetzen",
+    "invitationLink": "Einladung annehmen"
+  },
+  "EmailContentEditPage": {
+    "title": "E-Mail bearbeiten",
+    "back": "Zurück zu den E-Mails",
+    "language": "Sprache"
+  },
+  "EmailContentEditor": {
+    "subject": "Betreff",
+    "subject-hint": "Platzhalter wie '{username}' werden beim Versand ersetzt.",
+    "content": "Text",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "underline": "Unterstrichen",
+    "strike": "Durchgestrichen",
+    "paragraph": "Normaler Text",
+    "heading-1": "Überschrift groß",
+    "heading-2": "Überschrift mittel",
+    "heading-3": "Überschrift klein",
+    "bullet-list": "Aufzählung",
+    "ordered-list": "Nummerierte Liste",
+    "align-left": "Linksbündig",
+    "align-center": "Zentriert",
+    "align-right": "Rechtsbündig",
+    "link": "Link setzen",
+    "link-prompt": "Adresse des Links (https://… oder mailto:…)",
+    "link-invalid": "Nur Adressen mit https://, http:// oder mailto: sind erlaubt",
+    "unlink": "Link entfernen",
+    "color": "Textfarbe",
+    "color-default": "Standardfarbe",
+    "horizontal-rule": "Trennlinie",
+    "insert-variable": "Platzhalter",
+    "insert-variable-box": "Als hervorgehobenen Block",
+    "insert-button": "Schaltfläche",
+    "button-label-prompt": "Beschriftung der Schaltfläche",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "required": "Pflicht: {items}",
+    "save": "Speichern",
+    "preview": "Vorschau",
+    "send-test": "Test an mich senden",
+    "reset": "Auf Standard zurücksetzen",
+    "reset-confirm": "Den Standardtext wiederherstellen? Deine Änderungen an dieser E-Mail gehen verloren.",
+    "preview-title": "Vorschau mit Beispielwerten",
+    "customized": "angepasst",
+    "default": "Standardtext"
+  },
+  "emailContentActions": {
+    "saved": "E-Mail gespeichert",
+    "reset": "Standardtext wiederhergestellt",
+    "test-sent": "Test-E-Mail an {email} gesendet",
+    "test-failed": "Test-E-Mail konnte nicht gesendet werden",
+    "ERROR-subject-required": "Bitte einen Betreff eingeben",
+    "ERROR-invalid-content": "Der Text konnte nicht gelesen werden",
+    "ERROR-missing-required": "Diese Pflichtangaben fehlen im Text: {items}",
+    "ERROR-unknown-type": "Unbekannte E-Mail"
   }
 }

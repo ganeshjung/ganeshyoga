@@ -36,6 +36,9 @@ export const instructorsPath = (organizationId: string) => `/organization/${orga
 export const locationEditPath = (organizationId: string, locationId: string) =>
   `/organization/${organizationId}/locations/${locationId}/edit`
 export const locationsPath = (organizationId: string) => `/organization/${organizationId}/locations`
+export const emailContentsPath = (organizationId: string) => `/organization/${organizationId}/emails`
+export const emailContentEditPath = (organizationId: string, type: string, locale?: string) =>
+  `/organization/${organizationId}/emails/${type}` + (locale ? `?locale=${locale}` : "")
 
 export const selectActiveOrganizationPath = (slotId?: string) =>
   slotId && slotId.length > 0

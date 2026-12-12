@@ -16,9 +16,10 @@ GBS (Ganeshyoga Booking System) is a Next.js app. This repo contains the app and
 7. [Production: deploy a new release](#production-deploy-a-new-release)
 8. [Operations](#operations)
 9. [Embedding the course schedule (goa)](#embedding-the-course-schedule-goa)
-10. [Troubleshooting](#troubleshooting)
-11. [Optional: local Postgres with Docker (work in progress)](#optional-local-postgres-with-docker-work-in-progress)
-12. [Changelog](#changelog)
+10. [Email texts](#email-texts)
+11. [Troubleshooting](#troubleshooting)
+12. [Optional: local Postgres with Docker (work in progress)](#optional-local-postgres-with-docker-work-in-progress)
+13. [Changelog](#changelog)
 
 ## Architecture
 
@@ -379,6 +380,28 @@ Put the URL into the `src` of an iframe on the other website:
 
 The list is at most about 420 px wide. Adjust `height` to the number of dates (`size`), otherwise the iframe shows a scroll bar.
 
+## Email texts
+
+Admins edit the texts of the system emails under **Studio verwalten > E-Mails**, per email and language (de/en), with a formatting editor (Tiptap): headings, bold/italic/underline/strikethrough, lists, alignment, links, text colors, dividers.
+
+| Email | Sent when |
+| ----- | --------- |
+| `email-verification` | after sign-up (contains the verification code) |
+| `welcome` | after the email address is verified |
+| `password-reset` | after "forgot password" and when changing the password |
+| `invitation` | an admin invites someone to the studio |
+| `slot-updated` / `slot-times-changed` / `slot-cancelled` | a booked slot changes, is rescheduled or cancelled by the studio |
+
+- **Placeholders** such as `{username}` or the verification code are inserted from the editor's list and filled in when sending. In the subject they are typed as `{username}`.
+- **Buttons** point to links of the system (e.g. the password reset link); only their label is editable.
+- Required items (the code in `email-verification`, the button in `password-reset` and `invitation`) cannot be removed.
+- **Preview** and **Send test to me** use the unsaved text with sample values. **Reset to default** deletes the studio's version.
+- Without a saved version an email uses the default text from `src/messages/<locale>.json`. Layout and colors of all emails are in `src/features/email-content/render.tsx`.
+
+The texts are stored in the table `EmailContent` (Tiptap JSON, `kind` `SYSTEM`; `NEWSLETTER` is prepared for newsletters). Only the elements listed in `src/features/email-content/document.ts` are kept when saving or sending, so no HTML can be injected. Mail types, placeholders and links are defined in `src/features/email-content/definitions.ts`.
+
+Preview of the default texts during development: `npm run email`.
+
 ## Troubleshooting
 
 ### Site is not reachable after `ufw enable`
@@ -432,6 +455,7 @@ Only one server can use port 3000. Locally, stop either `npm run dev` or the PM2
 
 | Version | Change |
 | ------- | ------ |
+| GBS-0015 | email texts editable per studio under Studio verwalten > E-Mails (Tiptap editor, table `EmailContent`, default texts from `src/messages`); one layout for all system emails; slot notifications split into updated/rescheduled/cancelled, show start and end time; welcome email with one button (chosen slot, else Kurse buchen) instead of three links |
 | GBS-0014 | a slot opened from outside (e.g. the goa snippet) is kept through sign-in, sign-up, email verification (code and link) and password forgot/reset; password reset page fixed (its link returned 404) |
 | GBS-0011 | renamed the installation from gbs-self-hosting/gbs-app/gbs to `ganeshyoga`: package name, project folder, VPS folder `~/ganeshyoga`, PM2 app `ganeshyoga`, Nginx site `ganeshyoga` |
 | GBS-0010 | README rewritten; nginx scripts fixed (certificate renewal hooks, existing site link, repo URL); PM2 config of the VPS versioned in `self-hosting/ecosystem.config.js`; unfinished `04_run-nextjs-standalone-webapp.sh` removed |

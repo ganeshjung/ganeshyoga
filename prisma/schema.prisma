@@ -28,6 +28,7 @@ model Organization {
   credentials Credential[]
   instructors Instructor[]
   locations Location[]
+  emailContents EmailContent[]
 }
 
 model Credential {
@@ -253,3 +254,27 @@ enum BookingStatus {
   CANCELLED_BY_STUDIO
 }
 
+enum EmailContentKind {
+  SYSTEM
+  NEWSLETTER
+}
+
+// Editable email texts of a studio. SYSTEM: the fixed system emails (key = email type,
+// e.g. "password-reset"), without a row the default texts from src/messages are used.
+// NEWSLETTER: prepared for newsletters (key = newsletter name).
+// content is a Tiptap (ProseMirror) JSON document, see src/features/email-content.
+model EmailContent {
+  id             String           @id @default(cuid())
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  kind           EmailContentKind @default(SYSTEM)
+  key            String
+  locale         String
+  subject        String           @db.VarChar(255)
+  content        Json
+  organizationId String
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, kind, key, locale])
+  @@index([organizationId])
+}

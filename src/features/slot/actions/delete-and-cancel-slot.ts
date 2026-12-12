@@ -33,7 +33,7 @@ export const deleteAndCancelSlot = async (id: string, _actionState: ActionState,
       },
       include: {
         course: {
-          select: { title: true },
+          select: { title: true, organizationId: true },
         },
       },
     })
@@ -105,6 +105,7 @@ export const deleteAndCancelSlot = async (id: string, _actionState: ActionState,
         },
         bookers: bookers,
         studioCancelAction: { reason: data.cancelReason },
+        organizationId: slot.course.organizationId,
       })
     }
   } catch (error) {

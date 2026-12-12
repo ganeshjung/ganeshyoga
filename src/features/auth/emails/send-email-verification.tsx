@@ -1,6 +1,4 @@
-import { getLocale, getTranslations } from "next-intl/server"
-import EmailVerification from "@/emails/auth/email-verification"
-import { fromEmailAddress, resend } from "@/lib/resend"
+import { sendSystemEmail } from "@/features/email-content/emails/send-system-email"
 
 export const sendEmailVerification = async (
   username: string,
@@ -8,18 +6,10 @@ export const sendEmailVerification = async (
   verificationLink: string,
   verificationCode: string,
 ) => {
-  const t = await getTranslations("sendEmailVerification")
-  return await resend.emails.send({
-    from: fromEmailAddress(),
+  return await sendSystemEmail({
+    type: "email-verification",
     to: email,
-    subject: t("subject"),
-    react: (
-      <EmailVerification
-        toName={username}
-        verificationLink={verificationLink}
-        code={verificationCode}
-        locale={await getLocale()}
-      />
-    ),
+    variables: { username, code: verificationCode },
+    links: { verificationLink },
   })
 }

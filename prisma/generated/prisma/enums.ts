@@ -52,3 +52,11 @@ export const BookingStatus = {
 } as const
 
 export type BookingStatus = (typeof BookingStatus)[keyof typeof BookingStatus]
+
+
+export const EmailContentKind = {
+  SYSTEM: 'SYSTEM',
+  NEWSLETTER: 'NEWSLETTER'
+} as const
+
+export type EmailContentKind = (typeof EmailContentKind)[keyof typeof EmailContentKind]

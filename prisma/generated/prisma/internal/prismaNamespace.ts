@@ -411,7 +411,8 @@ export const ModelName = {
   Course: 'Course',
   Attachment: 'Attachment',
   Slot: 'Slot',
-  Booking: 'Booking'
+  Booking: 'Booking',
+  EmailContent: 'EmailContent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -427,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "credential" | "instructor" | "invitation" | "location" | "membership" | "roleSet" | "user" | "session" | "emailVerificationToken" | "passwordResetToken" | "course" | "attachment" | "slot" | "booking"
+    modelProps: "organization" | "credential" | "instructor" | "invitation" | "location" | "membership" | "roleSet" | "user" | "session" | "emailVerificationToken" | "passwordResetToken" | "course" | "attachment" | "slot" | "booking" | "emailContent"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1541,6 +1542,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    EmailContent: {
+      payload: Prisma.$EmailContentPayload<ExtArgs>
+      fields: Prisma.EmailContentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EmailContentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailContentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EmailContentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailContentPayload>
+        }
+        findFirst: {
+          args: Prisma.EmailContentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailContentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EmailContentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailContentPayload>
+        }
+        findMany: {
+          args: Prisma.EmailContentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailContentPayload>[]
+        }
+        create: {
+          args: Prisma.EmailContentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailContentPayload>
+        }
+        createMany: {
+          args: Prisma.EmailContentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EmailContentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailContentPayload>[]
+        }
+        delete: {
+          args: Prisma.EmailContentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailContentPayload>
+        }
+        update: {
+          args: Prisma.EmailContentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailContentPayload>
+        }
+        deleteMany: {
+          args: Prisma.EmailContentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EmailContentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EmailContentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailContentPayload>[]
+        }
+        upsert: {
+          args: Prisma.EmailContentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EmailContentPayload>
+        }
+        aggregate: {
+          args: Prisma.EmailContentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEmailContent>
+        }
+        groupBy: {
+          args: Prisma.EmailContentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EmailContentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EmailContentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EmailContentCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1762,12 +1837,34 @@ export const BookingScalarFieldEnum = {
 export type BookingScalarFieldEnum = (typeof BookingScalarFieldEnum)[keyof typeof BookingScalarFieldEnum]
 
 
+export const EmailContentScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  kind: 'kind',
+  key: 'key',
+  locale: 'locale',
+  subject: 'subject',
+  content: 'content',
+  organizationId: 'organizationId'
+} as const
+
+export type EmailContentScalarFieldEnum = (typeof EmailContentScalarFieldEnum)[keyof typeof EmailContentScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1784,6 +1881,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1894,6 +2000,34 @@ export type EnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'BookingStatus[]'
  */
 export type ListEnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookingStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'EmailContentKind'
+ */
+export type EnumEmailContentKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailContentKind'>
+    
+
+
+/**
+ * Reference to a field of type 'EmailContentKind[]'
+ */
+export type ListEnumEmailContentKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EmailContentKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -2076,6 +2210,7 @@ export type GlobalOmitConfig = {
   attachment?: Prisma.AttachmentOmit
   slot?: Prisma.SlotOmit
   booking?: Prisma.BookingOmit
+  emailContent?: Prisma.EmailContentOmit
 }
 
 /* Types for Logging */

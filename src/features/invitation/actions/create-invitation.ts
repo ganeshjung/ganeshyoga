@@ -44,7 +44,7 @@ export const createInvitation = async (organizationId: string, _actionState: Act
       return toActionState("ERROR", t("ERROR-organization-not-found"))
     }
 
-    await sendEmailInvitation(user.username, organization.name, email, emailInvitationLink)
+    await sendEmailInvitation(user.username, organization.name, email, emailInvitationLink, organization.id)
   } catch (error) {
     return fromErrorToActionState(error)
   }

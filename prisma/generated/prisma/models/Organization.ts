@@ -181,6 +181,7 @@ export type OrganizationWhereInput = {
   credentials?: Prisma.CredentialListRelationFilter
   instructors?: Prisma.InstructorListRelationFilter
   locations?: Prisma.LocationListRelationFilter
+  emailContents?: Prisma.EmailContentListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -195,6 +196,7 @@ export type OrganizationOrderByWithRelationInput = {
   credentials?: Prisma.CredentialOrderByRelationAggregateInput
   instructors?: Prisma.InstructorOrderByRelationAggregateInput
   locations?: Prisma.LocationOrderByRelationAggregateInput
+  emailContents?: Prisma.EmailContentOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -212,6 +214,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   credentials?: Prisma.CredentialListRelationFilter
   instructors?: Prisma.InstructorListRelationFilter
   locations?: Prisma.LocationListRelationFilter
+  emailContents?: Prisma.EmailContentListRelationFilter
 }, "id">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -246,6 +249,7 @@ export type OrganizationCreateInput = {
   credentials?: Prisma.CredentialCreateNestedManyWithoutOrganizationInput
   instructors?: Prisma.InstructorCreateNestedManyWithoutOrganizationInput
   locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -260,6 +264,7 @@ export type OrganizationUncheckedCreateInput = {
   credentials?: Prisma.CredentialUncheckedCreateNestedManyWithoutOrganizationInput
   instructors?: Prisma.InstructorUncheckedCreateNestedManyWithoutOrganizationInput
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -274,6 +279,7 @@ export type OrganizationUpdateInput = {
   credentials?: Prisma.CredentialUpdateManyWithoutOrganizationNestedInput
   instructors?: Prisma.InstructorUpdateManyWithoutOrganizationNestedInput
   locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -288,6 +294,7 @@ export type OrganizationUncheckedUpdateInput = {
   credentials?: Prisma.CredentialUncheckedUpdateManyWithoutOrganizationNestedInput
   instructors?: Prisma.InstructorUncheckedUpdateManyWithoutOrganizationNestedInput
   locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -443,6 +450,20 @@ export type OrganizationUpdateOneRequiredWithoutBookingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutBookingsInput, Prisma.OrganizationUpdateWithoutBookingsInput>, Prisma.OrganizationUncheckedUpdateWithoutBookingsInput>
 }
 
+export type OrganizationCreateNestedOneWithoutEmailContentsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutEmailContentsInput, Prisma.OrganizationUncheckedCreateWithoutEmailContentsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutEmailContentsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutEmailContentsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutEmailContentsInput, Prisma.OrganizationUncheckedCreateWithoutEmailContentsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutEmailContentsInput
+  upsert?: Prisma.OrganizationUpsertWithoutEmailContentsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutEmailContentsInput, Prisma.OrganizationUpdateWithoutEmailContentsInput>, Prisma.OrganizationUncheckedUpdateWithoutEmailContentsInput>
+}
+
 export type OrganizationCreateWithoutCredentialsInput = {
   id?: string
   createdAt?: Date | string
@@ -454,6 +475,7 @@ export type OrganizationCreateWithoutCredentialsInput = {
   invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
   instructors?: Prisma.InstructorCreateNestedManyWithoutOrganizationInput
   locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCredentialsInput = {
@@ -467,6 +489,7 @@ export type OrganizationUncheckedCreateWithoutCredentialsInput = {
   invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
   instructors?: Prisma.InstructorUncheckedCreateNestedManyWithoutOrganizationInput
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCredentialsInput = {
@@ -496,6 +519,7 @@ export type OrganizationUpdateWithoutCredentialsInput = {
   invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
   instructors?: Prisma.InstructorUpdateManyWithoutOrganizationNestedInput
   locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCredentialsInput = {
@@ -509,6 +533,7 @@ export type OrganizationUncheckedUpdateWithoutCredentialsInput = {
   invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
   instructors?: Prisma.InstructorUncheckedUpdateManyWithoutOrganizationNestedInput
   locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInstructorsInput = {
@@ -522,6 +547,7 @@ export type OrganizationCreateWithoutInstructorsInput = {
   invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
   credentials?: Prisma.CredentialCreateNestedManyWithoutOrganizationInput
   locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInstructorsInput = {
@@ -535,6 +561,7 @@ export type OrganizationUncheckedCreateWithoutInstructorsInput = {
   invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
   credentials?: Prisma.CredentialUncheckedCreateNestedManyWithoutOrganizationInput
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInstructorsInput = {
@@ -564,6 +591,7 @@ export type OrganizationUpdateWithoutInstructorsInput = {
   invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
   credentials?: Prisma.CredentialUpdateManyWithoutOrganizationNestedInput
   locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInstructorsInput = {
@@ -577,6 +605,7 @@ export type OrganizationUncheckedUpdateWithoutInstructorsInput = {
   invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
   credentials?: Prisma.CredentialUncheckedUpdateManyWithoutOrganizationNestedInput
   locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvitationsInput = {
@@ -590,6 +619,7 @@ export type OrganizationCreateWithoutInvitationsInput = {
   credentials?: Prisma.CredentialCreateNestedManyWithoutOrganizationInput
   instructors?: Prisma.InstructorCreateNestedManyWithoutOrganizationInput
   locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvitationsInput = {
@@ -603,6 +633,7 @@ export type OrganizationUncheckedCreateWithoutInvitationsInput = {
   credentials?: Prisma.CredentialUncheckedCreateNestedManyWithoutOrganizationInput
   instructors?: Prisma.InstructorUncheckedCreateNestedManyWithoutOrganizationInput
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvitationsInput = {
@@ -632,6 +663,7 @@ export type OrganizationUpdateWithoutInvitationsInput = {
   credentials?: Prisma.CredentialUpdateManyWithoutOrganizationNestedInput
   instructors?: Prisma.InstructorUpdateManyWithoutOrganizationNestedInput
   locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
@@ -645,6 +677,7 @@ export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
   credentials?: Prisma.CredentialUncheckedUpdateManyWithoutOrganizationNestedInput
   instructors?: Prisma.InstructorUncheckedUpdateManyWithoutOrganizationNestedInput
   locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutLocationsInput = {
@@ -658,6 +691,7 @@ export type OrganizationCreateWithoutLocationsInput = {
   invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
   credentials?: Prisma.CredentialCreateNestedManyWithoutOrganizationInput
   instructors?: Prisma.InstructorCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutLocationsInput = {
@@ -671,6 +705,7 @@ export type OrganizationUncheckedCreateWithoutLocationsInput = {
   invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
   credentials?: Prisma.CredentialUncheckedCreateNestedManyWithoutOrganizationInput
   instructors?: Prisma.InstructorUncheckedCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutLocationsInput = {
@@ -700,6 +735,7 @@ export type OrganizationUpdateWithoutLocationsInput = {
   invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
   credentials?: Prisma.CredentialUpdateManyWithoutOrganizationNestedInput
   instructors?: Prisma.InstructorUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutLocationsInput = {
@@ -713,6 +749,7 @@ export type OrganizationUncheckedUpdateWithoutLocationsInput = {
   invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
   credentials?: Prisma.CredentialUncheckedUpdateManyWithoutOrganizationNestedInput
   instructors?: Prisma.InstructorUncheckedUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutMembershipsInput = {
@@ -726,6 +763,7 @@ export type OrganizationCreateWithoutMembershipsInput = {
   credentials?: Prisma.CredentialCreateNestedManyWithoutOrganizationInput
   instructors?: Prisma.InstructorCreateNestedManyWithoutOrganizationInput
   locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutMembershipsInput = {
@@ -739,6 +777,7 @@ export type OrganizationUncheckedCreateWithoutMembershipsInput = {
   credentials?: Prisma.CredentialUncheckedCreateNestedManyWithoutOrganizationInput
   instructors?: Prisma.InstructorUncheckedCreateNestedManyWithoutOrganizationInput
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutMembershipsInput = {
@@ -768,6 +807,7 @@ export type OrganizationUpdateWithoutMembershipsInput = {
   credentials?: Prisma.CredentialUpdateManyWithoutOrganizationNestedInput
   instructors?: Prisma.InstructorUpdateManyWithoutOrganizationNestedInput
   locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
@@ -781,6 +821,7 @@ export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
   credentials?: Prisma.CredentialUncheckedUpdateManyWithoutOrganizationNestedInput
   instructors?: Prisma.InstructorUncheckedUpdateManyWithoutOrganizationNestedInput
   locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCoursesInput = {
@@ -794,6 +835,7 @@ export type OrganizationCreateWithoutCoursesInput = {
   credentials?: Prisma.CredentialCreateNestedManyWithoutOrganizationInput
   instructors?: Prisma.InstructorCreateNestedManyWithoutOrganizationInput
   locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCoursesInput = {
@@ -807,6 +849,7 @@ export type OrganizationUncheckedCreateWithoutCoursesInput = {
   credentials?: Prisma.CredentialUncheckedCreateNestedManyWithoutOrganizationInput
   instructors?: Prisma.InstructorUncheckedCreateNestedManyWithoutOrganizationInput
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCoursesInput = {
@@ -836,6 +879,7 @@ export type OrganizationUpdateWithoutCoursesInput = {
   credentials?: Prisma.CredentialUpdateManyWithoutOrganizationNestedInput
   instructors?: Prisma.InstructorUpdateManyWithoutOrganizationNestedInput
   locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCoursesInput = {
@@ -849,6 +893,7 @@ export type OrganizationUncheckedUpdateWithoutCoursesInput = {
   credentials?: Prisma.CredentialUncheckedUpdateManyWithoutOrganizationNestedInput
   instructors?: Prisma.InstructorUncheckedUpdateManyWithoutOrganizationNestedInput
   locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutBookingsInput = {
@@ -862,6 +907,7 @@ export type OrganizationCreateWithoutBookingsInput = {
   credentials?: Prisma.CredentialCreateNestedManyWithoutOrganizationInput
   instructors?: Prisma.InstructorCreateNestedManyWithoutOrganizationInput
   locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutBookingsInput = {
@@ -875,6 +921,7 @@ export type OrganizationUncheckedCreateWithoutBookingsInput = {
   credentials?: Prisma.CredentialUncheckedCreateNestedManyWithoutOrganizationInput
   instructors?: Prisma.InstructorUncheckedCreateNestedManyWithoutOrganizationInput
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+  emailContents?: Prisma.EmailContentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutBookingsInput = {
@@ -904,6 +951,7 @@ export type OrganizationUpdateWithoutBookingsInput = {
   credentials?: Prisma.CredentialUpdateManyWithoutOrganizationNestedInput
   instructors?: Prisma.InstructorUpdateManyWithoutOrganizationNestedInput
   locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutBookingsInput = {
@@ -913,6 +961,79 @@ export type OrganizationUncheckedUpdateWithoutBookingsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   courses?: Prisma.CourseUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  credentials?: Prisma.CredentialUncheckedUpdateManyWithoutOrganizationNestedInput
+  instructors?: Prisma.InstructorUncheckedUpdateManyWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  emailContents?: Prisma.EmailContentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutEmailContentsInput = {
+  id?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  name: string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  courses?: Prisma.CourseCreateNestedManyWithoutOrganizationInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  credentials?: Prisma.CredentialCreateNestedManyWithoutOrganizationInput
+  instructors?: Prisma.InstructorCreateNestedManyWithoutOrganizationInput
+  locations?: Prisma.LocationCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutEmailContentsInput = {
+  id?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  name: string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  courses?: Prisma.CourseUncheckedCreateNestedManyWithoutOrganizationInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  credentials?: Prisma.CredentialUncheckedCreateNestedManyWithoutOrganizationInput
+  instructors?: Prisma.InstructorUncheckedCreateNestedManyWithoutOrganizationInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutEmailContentsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutEmailContentsInput, Prisma.OrganizationUncheckedCreateWithoutEmailContentsInput>
+}
+
+export type OrganizationUpsertWithoutEmailContentsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutEmailContentsInput, Prisma.OrganizationUncheckedUpdateWithoutEmailContentsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutEmailContentsInput, Prisma.OrganizationUncheckedCreateWithoutEmailContentsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutEmailContentsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutEmailContentsInput, Prisma.OrganizationUncheckedUpdateWithoutEmailContentsInput>
+}
+
+export type OrganizationUpdateWithoutEmailContentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  courses?: Prisma.CourseUpdateManyWithoutOrganizationNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  credentials?: Prisma.CredentialUpdateManyWithoutOrganizationNestedInput
+  instructors?: Prisma.InstructorUpdateManyWithoutOrganizationNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutEmailContentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  courses?: Prisma.CourseUncheckedUpdateManyWithoutOrganizationNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutOrganizationNestedInput
   invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
   credentials?: Prisma.CredentialUncheckedUpdateManyWithoutOrganizationNestedInput
   instructors?: Prisma.InstructorUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -932,6 +1053,7 @@ export type OrganizationCountOutputType = {
   credentials: number
   instructors: number
   locations: number
+  emailContents: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -942,6 +1064,7 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   credentials?: boolean | OrganizationCountOutputTypeCountCredentialsArgs
   instructors?: boolean | OrganizationCountOutputTypeCountInstructorsArgs
   locations?: boolean | OrganizationCountOutputTypeCountLocationsArgs
+  emailContents?: boolean | OrganizationCountOutputTypeCountEmailContentsArgs
 }
 
 /**
@@ -1003,6 +1126,13 @@ export type OrganizationCountOutputTypeCountLocationsArgs<ExtArgs extends runtim
   where?: Prisma.LocationWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountEmailContentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EmailContentWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1016,6 +1146,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   credentials?: boolean | Prisma.Organization$credentialsArgs<ExtArgs>
   instructors?: boolean | Prisma.Organization$instructorsArgs<ExtArgs>
   locations?: boolean | Prisma.Organization$locationsArgs<ExtArgs>
+  emailContents?: boolean | Prisma.Organization$emailContentsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -1049,6 +1180,7 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   credentials?: boolean | Prisma.Organization$credentialsArgs<ExtArgs>
   instructors?: boolean | Prisma.Organization$instructorsArgs<ExtArgs>
   locations?: boolean | Prisma.Organization$locationsArgs<ExtArgs>
+  emailContents?: boolean | Prisma.Organization$emailContentsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1064,6 +1196,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     credentials: Prisma.$CredentialPayload<ExtArgs>[]
     instructors: Prisma.$InstructorPayload<ExtArgs>[]
     locations: Prisma.$LocationPayload<ExtArgs>[]
+    emailContents: Prisma.$EmailContentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1471,6 +1604,7 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   credentials<T extends Prisma.Organization$credentialsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$credentialsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CredentialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   instructors<T extends Prisma.Organization$instructorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$instructorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InstructorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   locations<T extends Prisma.Organization$locationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$locationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  emailContents<T extends Prisma.Organization$emailContentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$emailContentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmailContentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2062,6 +2196,30 @@ export type Organization$locationsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.LocationScalarFieldEnum | Prisma.LocationScalarFieldEnum[]
+}
+
+/**
+ * Organization.emailContents
+ */
+export type Organization$emailContentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EmailContent
+   */
+  select?: Prisma.EmailContentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EmailContent
+   */
+  omit?: Prisma.EmailContentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailContentInclude<ExtArgs> | null
+  where?: Prisma.EmailContentWhereInput
+  orderBy?: Prisma.EmailContentOrderByWithRelationInput | Prisma.EmailContentOrderByWithRelationInput[]
+  cursor?: Prisma.EmailContentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EmailContentScalarFieldEnum | Prisma.EmailContentScalarFieldEnum[]
 }
 
 /**

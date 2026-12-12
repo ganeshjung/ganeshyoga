@@ -252,7 +252,8 @@
     "former": "former",
     "we-regret-that-we-had-to-cancel-this-slot-from-studio-side": "We regret, that we had to cancel this slot from studio-side for the following reason and apologize for any inconvenience on your side!",
     "all-information-on-your-actual-bookings": "All information on your actual bookings, you will find in the 'myBookings section' of GBS (Ganeshyoga Booking System)",
-    "go-to-my-bookings": "Go to myBookings section!"
+    "go-to-my-bookings": "Go to myBookings section!",
+    "new-date": "New date: <b>{newSlotDate}</b>"
   },
   "EmailInvitationPage": {
     "title": "Invitation to Organization",
@@ -261,16 +262,17 @@
   "EmailPasswordResetText": {
     "greeting": "Hello",
     "you-have-requested-to-reset": "you have requested to reset your password. Click the button below to reset your password.",
-    "reset-password": "Reset Password"
+    "reset-password": "Reset Password",
+    "subject": "Password reset for {organization}"
   },
   "EmailWelcomeText": {
     "welcome-text": "Welcome {username}",
     "you-have-successfully-verified": "You are successfully registered with account <b>{email}</b> and <b>{organization}</b>.",
-    "if-you-are-interested-in-yogateacher-training": "If you are mainly interested in <b>Yoga Teacher Training</b>, please use the following link:",
-    "book-events": "Yogateacher Training!",
-    "the-whole-program-menu-item": "The whole schedule of <b>{organization}</b> courses and events you can find and book here:",
-    "after-successful-booking-mybooking-menu-item": "After having booked a course, event or Yoga teacher training you'll find your booking information here:",
-    "we-hope-to-see-you": "We hope to see you soon!"
+    "we-hope-to-see-you": "We hope to see you soon!",
+    "subject": "Welcome to {organization}, {username}",
+    "book-text": "Use the button below to go straight to booking.",
+    "book-now": "Book now",
+    "my-bookings-text": "After booking you will find your booking information in the app under <b>My bookings</b>."
   },
   "emailVerification": {
     "ERROR-Invalid-or-expired-code": "Invalid or expired code"
@@ -521,7 +523,8 @@
     "credentials": "Credentials",
     "instructors": "Instructors",
     "invitations": "Invitations",
-    "locations": "Locations"
+    "locations": "Locations",
+    "emails": "Emails"
   },
   "Pagination": {
     "next": "Next",
@@ -841,5 +844,107 @@
     "the-whole-program-menu-item": "The whole schedule of <b>{organization}</b> courses and events you can find and book here:",
     "after-successful-booking-mybooking-menu-item": "After having booked a course, event or Yoga teacher training you'll find your booking information here:",
     "we-hope-to-see-you": "We hope to see you soon!"
+  },
+  "EmailInvitationText": {
+    "subject": "Invitation to {organization}",
+    "text": "Hello Yogi, {inviter} invited you to join <b>{organization}</b>. Click the button below to accept the invitation.",
+    "accept-invitation": "Accept invitation"
+  },
+  "EmailContentsPage": {
+    "title": "Emails",
+    "description": "Texts of the emails the system sends to your customers",
+    "type": "Email",
+    "status": "Status",
+    "customized": "customized",
+    "default": "default",
+    "edit": "Edit",
+    "ERROR-organization-not-found": "Organization not found"
+  },
+  "EmailContentTypes": {
+    "email-verification": "Verify email",
+    "email-verification-description": "after sign-up, contains the verification code",
+    "welcome": "Welcome",
+    "welcome-description": "after the email address has been verified",
+    "password-reset": "Password reset",
+    "password-reset-description": "after “forgot password” and when changing the password",
+    "invitation": "Invitation to the studio",
+    "invitation-description": "when an admin invites someone to the studio",
+    "slot-updated": "Slot updated",
+    "slot-updated-description": "to the bookers, when a slot changes but its times stay the same",
+    "slot-times-changed": "Slot rescheduled",
+    "slot-times-changed-description": "to the bookers, when the start or end of a slot changes",
+    "slot-cancelled": "Slot cancelled",
+    "slot-cancelled-description": "to the bookers, when the studio cancels a slot"
+  },
+  "EmailContentVariables": {
+    "username": "Name",
+    "email": "Email address",
+    "organization": "Studio name",
+    "code": "Verification code",
+    "inviter": "Inviting person",
+    "courseTitle": "Course title",
+    "slotDate": "Date",
+    "newSlotDate": "New date",
+    "cancelReason": "Reason for cancellation",
+    "verificationLink": "Verification link",
+    "bookingLink": "To the booking",
+    "myBookingsLink": "My bookings",
+    "resetLink": "Reset password",
+    "invitationLink": "Accept invitation"
+  },
+  "EmailContentEditPage": {
+    "title": "Edit email",
+    "back": "Back to the emails",
+    "language": "Language"
+  },
+  "EmailContentEditor": {
+    "subject": "Subject",
+    "subject-hint": "Placeholders like '{username}' are replaced when sending.",
+    "content": "Text",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "strike": "Strikethrough",
+    "paragraph": "Normal text",
+    "heading-1": "Large heading",
+    "heading-2": "Medium heading",
+    "heading-3": "Small heading",
+    "bullet-list": "Bullet list",
+    "ordered-list": "Numbered list",
+    "align-left": "Align left",
+    "align-center": "Center",
+    "align-right": "Align right",
+    "link": "Set link",
+    "link-prompt": "Link address (https://… or mailto:…)",
+    "link-invalid": "Only addresses with https://, http:// or mailto: are allowed",
+    "unlink": "Remove link",
+    "color": "Text color",
+    "color-default": "Default color",
+    "horizontal-rule": "Divider",
+    "insert-variable": "Placeholder",
+    "insert-variable-box": "As highlighted block",
+    "insert-button": "Button",
+    "button-label-prompt": "Button label",
+    "undo": "Undo",
+    "redo": "Redo",
+    "required": "Required: {items}",
+    "save": "Save",
+    "preview": "Preview",
+    "send-test": "Send test to me",
+    "reset": "Reset to default",
+    "reset-confirm": "Restore the default text? Your changes to this email will be lost.",
+    "preview-title": "Preview with sample values",
+    "customized": "customized",
+    "default": "default text"
+  },
+  "emailContentActions": {
+    "saved": "Email saved",
+    "reset": "Default text restored",
+    "test-sent": "Test email sent to {email}",
+    "test-failed": "Test email could not be sent",
+    "ERROR-subject-required": "Please enter a subject",
+    "ERROR-invalid-content": "The text could not be read",
+    "ERROR-missing-required": "These required items are missing in the text: {items}",
+    "ERROR-unknown-type": "Unknown email"
   }
 }

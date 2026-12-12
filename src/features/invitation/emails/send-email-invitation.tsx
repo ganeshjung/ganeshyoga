@@ -1,16 +1,17 @@
-import EmailInvitation from "@/emails/invitation/email-invitation"
-import { fromEmailAddress, resend } from "@/lib/resend"
+import { sendSystemEmail } from "@/features/email-content/emails/send-system-email"
 
 export const sendEmailInvitation = async (
   username: string,
   organizationName: string,
   email: string,
   emailInvitationLink: string,
+  organizationId?: string,
 ) => {
-  return await resend.emails.send({
-    from: fromEmailAddress(),
+  return await sendSystemEmail({
+    type: "invitation",
     to: email,
-    subject: `Invitation to ${organizationName} from Ganeshyoga Booking System (GBS)`,
-    react: <EmailInvitation fromUser={username} fromOrganization={organizationName} url={emailInvitationLink} />,
+    organizationId,
+    variables: { inviter: username, organization: organizationName },
+    links: { invitationLink: emailInvitationLink },
   })
 }

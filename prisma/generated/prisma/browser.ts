@@ -92,3 +92,8 @@ export type Slot = Prisma.SlotModel
  * 
  */
 export type Booking = Prisma.BookingModel
+/**
+ * Model EmailContent
+ * 
+ */
+export type EmailContent = Prisma.EmailContentModel

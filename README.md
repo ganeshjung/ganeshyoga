@@ -382,6 +382,34 @@ This configuration ensures that the public can only access your web server, whic
 The “Both” Strategy (Recommended for Docker Users): A very common and powerful pattern is to use PM2 inside a Docker container Instead of running node app.js as your container’s CMD, you use `pm2-runtime ecosystem.config.js`. This gives you the best of both worlds. Docker provides the environment isolation and portability. PM2 manages the Node.js process inside the container, giving you cluster mode (to use all CPU cores allocated to the container) and zero-downtime reloads. The pm2-runtime command is specifically designed to run PM2 in the foreground, which is what Docker’s container lifecycle requires.
 
 
+# Deploy a new release to the VPS
+
+The VPS (1 CPU, 1.8 GB RAM) has too little memory for `npm run build`. The app is therefore built on a development machine and uploaded as a ready-to-run release by `self-hosting/06_deploy-release.sh`.
+
+Run it on the build machine, after committing your changes:
+
+```
+self-hosting/06_deploy-release.sh            # deploy the current commit (HEAD)
+self-hosting/06_deploy-release.sh <commit>   # deploy a given commit, tag or branch
+self-hosting/06_deploy-release.sh --list     # list the releases on the VPS
+self-hosting/06_deploy-release.sh --rollback # switch back to the previous release
+```
+
+The script builds the commit in a temporary git worktree with `NEXT_PUBLIC_BASE_URL` set to the public domain, uploads it with rsync, points `~/gbs-app/current` at it and restarts the PM2 app `gbs`. If `https://book.ganeshyoga.de/de` does not answer afterwards, it switches back to the previous release automatically. The last 3 releases are kept.
+
+Prerequisites on the build machine: git, node/npm, rsync, a `.env` in the repo root (used for the build only) and SSH access to the VPS as `gbsadmin` via the alias `ganeshyoga-vps` in `~/.ssh/config`.
+
+Layout on the VPS (user `gbsadmin`, node and pm2 installed with nvm):
+
+| Path | Content |
+| ---- | ------- |
+| `~/gbs-app/releases/<release>/` | standalone Next.js server, one folder per release |
+| `~/gbs-app/current` | symlink to the active release |
+| `~/gbs-app/.env` | runtime environment, copied into every release |
+| `~/gbs-app/ecosystem.config.js` | PM2 config: app `gbs`, 1 instance, `127.0.0.1:3000` |
+
+PM2 starts the app at boot through the systemd service `pm2-gbsadmin` (`pm2 startup` + `pm2 save`).
+
 # CI/CD and Deployment Automation
 
 PM2 is easily integrated into an automated deployment pipeline (CI/CD). Instead of manually running git pull and pm2 reload on your server, you can use tools like GitHub Actions or Jenkins.

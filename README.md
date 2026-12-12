@@ -309,23 +309,75 @@ PM2 logs grow without limit. Install log rotation once: `pm2 install pm2-logrota
 
 ## Embedding the course schedule (goa)
 
-`/de/goa` (or `/en/goa`) shows the upcoming active course dates as a compact list for embedding in another website. It can be filtered with URL parameters:
+`/goa` shows the upcoming active course dates as a compact list for embedding in another website, e.g. with an HTML snippet. Each date opens its booking page on book.ganeshyoga.de in a new tab. Below the list there is a pagination control.
 
-| Parameter | Effect | Default |
-| --------- | ------ | ------- |
-| `courseFilterValue` | course ID, or several IDs separated by commas | all courses |
-| `size` | number of dates per page | `25` |
-| `page` | page, starting with `0` | `0` |
-| `sortValue` | `asc` = next dates first, `desc` = latest first | `asc` |
-| `events=true` | only long dates (events) | off |
-
-Example, the next 10 dates of two courses:
+### Building the URL
 
 ```
-https://book.ganeshyoga.de/de/goa?courseFilterValue=<courseId1>,<courseId2>&size=10
+https://book.ganeshyoga.de/<language>/goa?<parameter>=<value>&<parameter>=<value>
 ```
 
-The course ID is shown in the address bar when you open a course under "Kurse planen": `/plan-courses/<courseId>`.
+- `<language>`: `de` or `en`, the language of the list.
+- Parameters are appended after `?` and joined with `&`. All of them are optional: without parameters the list shows the next 25 active dates of all courses.
+- Only dates in the future with status "active" are shown, always.
+
+| Parameter | Values | Effect | Default |
+| --------- | ------ | ------ | ------- |
+| `courseFilterValue` | one ID, or several IDs separated by commas (no spaces) | only dates of these courses | empty = all courses |
+| `courseFilterKey` | `courseId`, `instructorId`, `locationId` | which field `courseFilterValue` is compared with: course, instructor or location | `courseId` |
+| `size` | whole number, e.g. `10` | number of dates per page | `25` |
+| `page` | whole number starting with `0` | page to show first (`0` = first page) | `0` |
+| `sortValue` | `asc`, `desc` | `asc` = next dates first, `desc` = latest dates first | `asc` |
+| `sortKey` | `occurDate`, `createdAt` | sort by date of the course date, or by when it was created | `occurDate` |
+| `events` | `true`, `false` | `true` = only long dates (events), longer than 12 hours | `false` |
+
+Other parameters (`search`, `fromDate`, `toDate`, `organizationFilter...`) have no effect on `/goa`. An invalid value for `sortValue`, `sortKey` or `courseFilterKey` makes the list show an error message instead of the dates.
+
+### Finding the IDs
+
+- Course ID: open the course under "Kurse planen", the address bar shows `/plan-courses/<courseId>`.
+- IDs are case sensitive and look like `cmxewggtt0002yc6i87wp32lf`.
+
+### Examples
+
+All dates of two courses:
+
+```
+https://book.ganeshyoga.de/de/goa?courseFilterValue=cmxewggtt0002yc6i87wp32lf,cmxk99rtn00005f6iwz636qgg
+```
+
+The next 10 dates of one course, in English:
+
+```
+https://book.ganeshyoga.de/en/goa?courseFilterValue=cmxewggtt0002yc6i87wp32lf&size=10
+```
+
+Only events of all courses, 5 per page:
+
+```
+https://book.ganeshyoga.de/de/goa?events=true&size=5
+```
+
+All dates of one instructor:
+
+```
+https://book.ganeshyoga.de/de/goa?courseFilterKey=instructorId&courseFilterValue=<instructorId>
+```
+
+### HTML snippet
+
+Put the URL into the `src` of an iframe on the other website:
+
+```html
+<iframe
+  src="https://book.ganeshyoga.de/de/goa?courseFilterValue=cmxewggtt0002yc6i87wp32lf,cmxk99rtn00005f6iwz636qgg&size=10"
+  title="Kurstermine"
+  style="width: 100%; max-width: 460px; height: 600px; border: 0;"
+  loading="lazy"
+></iframe>
+```
+
+The list is at most about 420 px wide. Adjust `height` to the number of dates (`size`), otherwise the iframe shows a scroll bar.
 
 ## Troubleshooting
 

@@ -2,7 +2,7 @@
 
 # Script Vars
 REPO_URL="https://github.com/ganeshjung/ganeshyoga.git"
-APP_DIR=~/gbs-self-hosting
+APP_DIR=~/ganeshyoga
 
 # Clone the Git repository
 if [ -d "$APP_DIR" ]; then

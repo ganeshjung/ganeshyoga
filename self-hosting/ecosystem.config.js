@@ -1,10 +1,10 @@
-// PM2 config for the VPS. Copy it to ~/gbs-app/ecosystem.config.js (user gbsadmin),
+// PM2 config for the VPS. Copy it to ~/ganeshyoga/ecosystem.config.js (user gbsadmin),
 // self-hosting/06_deploy-release.sh restarts the app with it.
 module.exports = {
   apps: [
     {
-      name: "gbs",
-      cwd: "/home/gbsadmin/gbs-app/current",
+      name: "ganeshyoga",
+      cwd: "/home/gbsadmin/ganeshyoga/current",
       script: "server.js",
       exec_mode: "fork",
       instances: 1,

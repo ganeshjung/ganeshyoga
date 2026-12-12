@@ -8,7 +8,7 @@ DOMAIN_NAME="familynet24.com" # replace with your own
 EMAIL="h.empl@me.com" # replace with your own
 
 # Script Vars
-APP_DIR=~/gbs-self-hosting
+APP_DIR=~/ganeshyoga
 
 DATABASE_URL="postgres://$POSTGRES_USER:$POSTGRES_PASSWORD@localhost:5432/$POSTGRES_DB"
 DIRECT_URL="postgres://$POSTGRES_USER:$POSTGRES_PASSWORD@localhost:5432/$POSTGRES_DB"

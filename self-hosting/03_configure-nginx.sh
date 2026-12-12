@@ -7,7 +7,7 @@ DOMAIN_NAME="yourdomainname.com" # replace with your own
 EMAIL="your.address@domain.com" # replace with your own
 
 # Script Vars
-APP_NAME=gbs-self-hosting # name of the nginx site config
+APP_NAME=ganeshyoga # name of the nginx site config
 
 # Stop Nginx temporarily to allow Certbot to run in standalone mode
 sudo systemctl stop nginx

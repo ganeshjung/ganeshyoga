@@ -87,15 +87,15 @@ Notes:
 
 - `NEXT_PUBLIC_BASE_URL` is built into the app at build time. In development (`npm run dev`) the app always uses `http://localhost:3000`. If it is not set in production, links point to the placeholder `https://your-provided-domain.com`.
 - **Development and production currently use the same Supabase database.** Everything you create or delete locally also changes the live data. Use a separate Supabase project for development if you want to test freely.
-- On the VPS the runtime `.env` lives in `~/gbs-app/.env` (see [VPS layout](#vps-layout)).
+- On the VPS the runtime `.env` lives in `~/ganeshyoga/.env` (see [VPS layout](#vps-layout)).
 
 ## Development
 
 ### First-time setup
 
 ```
-git clone https://github.com/ganeshjung/ganeshyoga.git gbs-self-hosting
-cd gbs-self-hosting
+git clone https://github.com/ganeshjung/ganeshyoga.git
+cd ganeshyoga
 
 # Node version from .nvmrc (Node 24)
 nvm install
@@ -143,10 +143,10 @@ cp -r public .next/standalone/
 cp -r .next/static .next/standalone/.next/
 
 cd .next/standalone
-NODE_ENV=production PORT=3000 HOSTNAME=127.0.0.1 pm2 start server.js --name gbs
+NODE_ENV=production PORT=3000 HOSTNAME=127.0.0.1 pm2 start server.js --name ganeshyoga
 ```
 
-Open http://localhost:3000. Stop it with `pm2 stop gbs` before running `npm run dev` again. `NEXT_PUBLIC_BASE_URL` is not needed for a local test, links in emails then point to the placeholder domain.
+Open http://localhost:3000. Stop it with `pm2 stop ganeshyoga` before running `npm run dev` again. `NEXT_PUBLIC_BASE_URL` is not needed for a local test, links in emails then point to the placeholder domain.
 
 ## Production: one-time VPS setup
 
@@ -205,15 +205,15 @@ npm install -g pm2
 ### 5. App folder, .env and PM2 config (as gbsadmin)
 
 ```
-mkdir -p ~/gbs-app/releases
-vi ~/gbs-app/.env              # production .env, see above, with NEXT_PUBLIC_BASE_URL
-chmod 600 ~/gbs-app/.env
+mkdir -p ~/ganeshyoga/releases
+vi ~/ganeshyoga/.env              # production .env, see above, with NEXT_PUBLIC_BASE_URL
+chmod 600 ~/ganeshyoga/.env
 ```
 
 Copy the PM2 config from the development machine:
 
 ```
-scp self-hosting/ecosystem.config.js gbsadmin@book.ganeshyoga.de:gbs-app/
+scp self-hosting/ecosystem.config.js gbsadmin@book.ganeshyoga.de:ganeshyoga/
 ```
 
 ### 6. SSH access from the development machine
@@ -263,8 +263,8 @@ self-hosting/06_deploy-release.sh --rollback # switch back to the previous relea
 What the script does:
 
 1. Builds the commit in a temporary git worktree (`npm ci`, `npm run build` with `NEXT_PUBLIC_BASE_URL=https://book.ganeshyoga.de`). Your working copy and a local dev or PM2 server stay untouched. Uncommitted changes are not deployed.
-2. Uploads the standalone server with rsync to `~/gbs-app/releases/<commit>-<timestamp>/` and copies `~/gbs-app/.env` into it.
-3. Points `~/gbs-app/current` at the new release, restarts the PM2 app `gbs` (a few seconds of downtime) and runs `pm2 save`.
+2. Uploads the standalone server with rsync to `~/ganeshyoga/releases/<commit>-<timestamp>/` and copies `~/ganeshyoga/.env` into it.
+3. Points `~/ganeshyoga/current` at the new release, restarts the PM2 app `ganeshyoga` (a few seconds of downtime) and runs `pm2 save`.
 4. Checks https://book.ganeshyoga.de/de. If it does not answer within 60 seconds, it switches back to the previous release.
 5. Keeps the last 3 releases and deletes older ones.
 
@@ -278,11 +278,11 @@ Prerequisites on the development machine: Node 24, rsync, a `.env` in the repo r
 
 | Path | Content |
 | ---- | ------- |
-| `~/gbs-app/releases/<release>/` | standalone Next.js server, one folder per release |
-| `~/gbs-app/current` | symlink to the active release |
-| `~/gbs-app/.env` | runtime environment, copied into every release |
-| `~/gbs-app/ecosystem.config.js` | PM2 config (from `self-hosting/ecosystem.config.js`): app `gbs`, 1 instance, `127.0.0.1:3000` |
-| `/etc/nginx/sites-enabled/gbs-sh` | Nginx site: HTTPS for book.ganeshyoga.de, proxy to `localhost:3000` |
+| `~/ganeshyoga/releases/<release>/` | standalone Next.js server, one folder per release |
+| `~/ganeshyoga/current` | symlink to the active release |
+| `~/ganeshyoga/.env` | runtime environment, copied into every release |
+| `~/ganeshyoga/ecosystem.config.js` | PM2 config (from `self-hosting/ecosystem.config.js`): app `ganeshyoga`, 1 instance, `127.0.0.1:3000` |
+| `/etc/nginx/sites-enabled/ganeshyoga` | Nginx site: HTTPS for book.ganeshyoga.de, proxy to `localhost:3000` |
 | `/etc/systemd/system/pm2-gbsadmin.service` | starts PM2 and the app at boot |
 
 ## Operations
@@ -291,13 +291,13 @@ On the VPS as gbsadmin (`ssh ganeshyoga-vps`):
 
 | Command | Description |
 | ------- | ----------- |
-| `pm2 ls` | status of the app `gbs` |
-| `pm2 logs gbs` | live logs (`--lines 100` for more history) |
-| `pm2 restart gbs` | restart the app |
-| `pm2 stop gbs` | stop the app (the site then answers with 502) |
+| `pm2 ls` | status of the app `ganeshyoga` |
+| `pm2 logs ganeshyoga` | live logs (`--lines 100` for more history) |
+| `pm2 restart ganeshyoga` | restart the app |
+| `pm2 stop ganeshyoga` | stop the app (the site then answers with 502) |
 | `pm2 monit` | CPU and memory dashboard |
 | `pm2 save` | save the process list for the next boot, needed after adding or removing apps |
-| `readlink ~/gbs-app/current` | active release |
+| `readlink ~/ganeshyoga/current` | active release |
 
 The app runs as a single instance in fork mode: with 1 CPU, cluster mode brings no benefit. PM2 restarts it if it crashes or uses more than 800 MB.
 
@@ -327,7 +327,7 @@ The course ID is shown in the address bar when you open a course under "Kurse pl
 
 ### Site answers with "502 Bad Gateway"
 
-Nginx runs, but the app does not answer on port 3000. Check with `pm2 ls` and `pm2 logs gbs` on the VPS. If `pm2 ls` is empty, run `pm2 resurrect`, or deploy again.
+Nginx runs, but the app does not answer on port 3000. Check with `pm2 ls` and `pm2 logs ganeshyoga` on the VPS. If `pm2 ls` is empty, run `pm2 resurrect`, or deploy again.
 
 ### `npm run build` is killed on the VPS
 
@@ -355,7 +355,7 @@ If the hooks are missing, run `03_configure-nginx.sh` again or create them as in
 
 ### Port 3000 is already in use
 
-Only one server can use port 3000. Locally, stop either `npm run dev` or the PM2 app (`pm2 stop gbs`). On the VPS, check with `ss -ltnp | grep 3000`.
+Only one server can use port 3000. Locally, stop either `npm run dev` or the PM2 app (`pm2 stop ganeshyoga`). On the VPS, check with `ss -ltnp | grep 3000`.
 
 ## Optional: local Postgres with Docker (work in progress)
 
@@ -365,6 +365,7 @@ Only one server can use port 3000. Locally, stop either `npm run dev` or the PM2
 
 | Version | Change |
 | ------- | ------ |
+| GBS-0011 | renamed the installation from gbs-self-hosting/gbs-app/gbs to `ganeshyoga`: package name, project folder, VPS folder `~/ganeshyoga`, PM2 app `ganeshyoga`, Nginx site `ganeshyoga` |
 | GBS-0010 | README rewritten; nginx scripts fixed (certificate renewal hooks, existing site link, repo URL); PM2 config of the VPS versioned in `self-hosting/ecosystem.config.js`; unfinished `04_run-nextjs-standalone-webapp.sh` removed |
 | GBS-0009 | `self-hosting/06_deploy-release.sh`: build locally, deploy releases to the VPS, rollback |
 | GBS-0008 | production domain from `NEXT_PUBLIC_BASE_URL` instead of editing `src/utils/url.ts` |

@@ -3,7 +3,7 @@
 # Run as root (or with sudo) on the VPS.
 
 # Script Vars
-APP_NAME=gbs-self-hosting # name of the nginx site config
+APP_NAME=ganeshyoga # name of the nginx site config
 
 # Install Nginx
 sudo apt install nginx -y

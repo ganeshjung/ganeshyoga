@@ -10,10 +10,10 @@
 #   self-hosting/06_deploy-release.sh --rollback switch back to the previous release
 #
 # Layout on the VPS (user gbsadmin):
-#   ~/gbs-app/releases/<release>/   standalone Next.js server, one folder per release
-#   ~/gbs-app/current               symlink to the active release
-#   ~/gbs-app/.env                  runtime env, copied into every release
-#   ~/gbs-app/ecosystem.config.js   PM2 config (app "gbs", port 3000, cwd ~/gbs-app/current)
+#   ~/ganeshyoga/releases/<release>/   standalone Next.js server, one folder per release
+#   ~/ganeshyoga/current               symlink to the active release
+#   ~/ganeshyoga/.env                  runtime env, copied into every release
+#   ~/ganeshyoga/ecosystem.config.js   PM2 config (app "ganeshyoga", port 3000, cwd ~/ganeshyoga/current)
 #
 # Requirements on the build machine: git, node/npm, rsync, ssh access to the VPS
 # (SSH_HOST below, e.g. an alias in ~/.ssh/config) and a .env next to this repo's
@@ -24,8 +24,8 @@ set -euo pipefail
 # Script Vars
 SSH_HOST="ganeshyoga-vps"                   # ssh alias or user@host of the VPS
 BASE_URL="https://book.ganeshyoga.de"       # public URL, built into the app
-REMOTE_APP_DIR="gbs-app"                    # relative to the remote home directory
-PM2_APP_NAME="gbs"
+REMOTE_APP_DIR="ganeshyoga"                 # relative to the remote home directory
+PM2_APP_NAME="ganeshyoga"
 KEEP_RELEASES=3                             # older releases are deleted
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -54,7 +54,7 @@ health_check() {
   return 1
 }
 
-# Points ~/gbs-app/current at a release and restarts the app.
+# Points ~/ganeshyoga/current at a release and restarts the app.
 activate_release() {
   remote <<EOF
 ln -sfn "releases/$1" current
@@ -124,7 +124,7 @@ STANDALONE=.next/standalone
 cp -r public "$STANDALONE/"
 mkdir -p "$STANDALONE/.next"
 cp -r .next/static "$STANDALONE/.next/"
-rm -f "$STANDALONE/.env"                    # the VPS uses its own ~/gbs-app/.env
+rm -f "$STANDALONE/.env"                    # the VPS uses its own ~/ganeshyoga/.env
 echo "$RELEASE" >"$STANDALONE/RELEASE"
 
 log "Uploading to $SSH_HOST:~/$REMOTE_APP_DIR/releases/$RELEASE"

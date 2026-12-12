@@ -171,9 +171,13 @@ Only SSH and HTTP/HTTPS are reachable from outside. The app listens on `127.0.0.
 
 ```
 ufw allow OpenSSH
-ufw allow 'Nginx Full'      # available after step 3, run it again then
+ufw allow 80/tcp
+ufw allow 443/tcp
 ufw enable
+ufw status
 ```
+
+Use the port numbers here: the profile `'Nginx Full'` only exists after Nginx is installed in step 3, before that `ufw allow 'Nginx Full'` fails and HTTP/HTTPS stay blocked. Port 80 is also needed by certbot for the certificate renewal. `ufw status` must list `OpenSSH`, `80/tcp` and `443/tcp` as ALLOW (also as `(v6)`). If your VPS provider has its own firewall in its web panel, open TCP 22, 80 and 443 there too.
 
 ### 3. Nginx and SSL certificate (root)
 
@@ -324,6 +328,17 @@ https://book.ganeshyoga.de/de/goa?courseFilterValue=<courseId1>,<courseId2>&size
 The course ID is shown in the address bar when you open a course under "Kurse planen": `/plan-courses/<courseId>`.
 
 ## Troubleshooting
+
+### Site is not reachable after `ufw enable`
+
+HTTP/HTTPS are not allowed in the firewall, usually because `ufw allow 'Nginx Full'` ran before Nginx was installed and failed. Check with `ufw status` (root), then allow the ports:
+
+```
+ufw allow 80/tcp
+ufw allow 443/tcp
+```
+
+If `ufw status` already lists both, check the firewall in your VPS provider's web panel.
 
 ### Site answers with "502 Bad Gateway"
 

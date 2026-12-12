@@ -35,7 +35,7 @@ Browser ──https──> Nginx (VPS, ports 80/443, Let's Encrypt)
 ## Prerequisites
 
 1. A domain name with an `A` DNS record pointing to the server's IPv4 address.
-2. An Ubuntu server (e.g. [Hetzner](https://www.hetzner.com)) with at least **2 GB** memory.
+2. An Ubuntu server with at least **2 GB** memory.
 3. A Postgres database (e.g. [Supabase](https://supabase.com/)).
 4. An account at an email provider with React-Email integration (e.g. [Resend](https://resend.com)).
 5. A development machine (Linux or macOS) with git, [nvm](https://github.com/nvm-sh/nvm), rsync and ssh.

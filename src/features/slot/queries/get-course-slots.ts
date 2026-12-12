@@ -32,7 +32,12 @@ export const getCourseSlots = async (
     fromDate = new Date(1, 1, 1970)
   }
 
-  const courseFilter = searchParams.courseFilterValue.length !== 0
+  // courseFilterValue may hold several values separated by commas, e.g. "id1,id2"
+  const courseFilterValues = searchParams.courseFilterValue
+    .split(",")
+    .map((value) => value.trim())
+    .filter((value) => value.length !== 0)
+  const courseFilter = courseFilterValues.length !== 0
   const organizationFilter = searchParams.organizationFilterValue.length !== 0
 
   const eventsFlag = searchParams.events
@@ -56,7 +61,7 @@ export const getCourseSlots = async (
           },
         }
       : {}),
-    ...(courseFilter ? { [searchParams.courseFilterKey]: searchParams.courseFilterValue } : {}),
+    ...(courseFilter ? { [searchParams.courseFilterKey]: { in: courseFilterValues } } : {}),
     occurDate: {
       gt: fromDate,
     },

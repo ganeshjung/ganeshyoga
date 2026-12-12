@@ -1,14 +1,13 @@
-!/bin/bash
+#!/bin/bash
+
+# Run as root (or with sudo) on the VPS.
 
 # Env Vars
 DOMAIN_NAME="yourdomainname.com" # replace with your own
 EMAIL="your.address@domain.com" # replace with your own
 
 # Script Vars
-APP_DIR=~/gbs-self-hosting
-APP_NAME=gbs-self-hosting
-
-cd $APP_DIR
+APP_NAME=gbs-self-hosting # name of the nginx site config
 
 # Stop Nginx temporarily to allow Certbot to run in standalone mode
 sudo systemctl stop nginx
@@ -16,6 +15,13 @@ sudo systemctl stop nginx
 # Obtain SSL certificate using Certbot standalone mode
 sudo apt install certbot -y
 sudo certbot certonly --standalone -d $DOMAIN_NAME --non-interactive --agree-tos -m $EMAIL
+
+# Automatic renewal (certbot.timer) also uses standalone mode and needs port 80:
+# stop nginx before and start it again after each renewal.
+sudo mkdir -p /etc/letsencrypt/renewal-hooks/pre /etc/letsencrypt/renewal-hooks/post
+printf '#!/bin/sh\nsystemctl stop nginx\n' | sudo tee /etc/letsencrypt/renewal-hooks/pre/stop-nginx.sh >/dev/null
+printf '#!/bin/sh\nsystemctl start nginx\n' | sudo tee /etc/letsencrypt/renewal-hooks/post/start-nginx.sh >/dev/null
+sudo chmod +x /etc/letsencrypt/renewal-hooks/pre/stop-nginx.sh /etc/letsencrypt/renewal-hooks/post/start-nginx.sh
 
 # Ensure SSL files exist or generate them
 if [ ! -f /etc/letsencrypt/options-ssl-nginx.conf ]; then
@@ -67,8 +73,8 @@ server {
 }
 EOL
 
-# Create symbolic link if it doesn't already exist
-sudo ln -s /etc/nginx/sites-available/$APP_NAME /etc/nginx/sites-enabled/$APP_NAME
+# Enable the site (replaces an existing link)
+sudo ln -sfn /etc/nginx/sites-available/$APP_NAME /etc/nginx/sites-enabled/$APP_NAME
 
-# Restart Nginx to apply the new configuration
-sudo systemctl restart nginx
+# Check the config and restart Nginx to apply it
+sudo nginx -t && sudo systemctl restart nginx

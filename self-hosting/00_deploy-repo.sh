@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Script Vars
-REPO_URL="https://git-codecommit.eu-central-1.amazonaws.com/v1/repos/gbs-sh"
+REPO_URL="https://github.com/ganeshjung/ganeshyoga.git"
 APP_DIR=~/gbs-self-hosting
 
 # Clone the Git repository

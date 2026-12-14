@@ -28,6 +28,7 @@ const HomePage = async ({ searchParams }: HomePageProps) => {
           courseTitleFlag={true}
           showSlotsFromPast={false}
           cardAsLinkFlag={true}
+          eventFilterFlag={false}
         />
       </Suspense>
     </div>

@@ -20,6 +20,9 @@ const PasswordForgotForm = ({ slotId = "" }: PasswordForgotFormProps) => {
     <Form action={action} actionState={actionState}>
       <Input
         name="email"
+        inputMode="email"
+        autoComplete="email"
+        autoCapitalize="none"
         placeholder={t("placeholder-email")}
         defaultValue={actionState.payload?.get("email") as string}
       />

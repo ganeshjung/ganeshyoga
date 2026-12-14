@@ -22,6 +22,7 @@ const PasswordResetForm = ({ tokenId, slotId = "" }: PasswordResetFormProps) => 
       <Input
         type="password"
         name="password"
+        autoComplete="new-password"
         placeholder={t("placeholder-password")}
         defaultValue={actionState.payload?.get("password") as string}
       />
@@ -30,6 +31,7 @@ const PasswordResetForm = ({ tokenId, slotId = "" }: PasswordResetFormProps) => 
       <Input
         type="password"
         name="confirmPassword"
+        autoComplete="new-password"
         placeholder={t("placeholder-confirm-password")}
         defaultValue={actionState.payload?.get("confirmPassword") as string}
       />

@@ -53,7 +53,7 @@ const InvitationCreateButton = ({ organizationId }: InvitationCreateButtonProps)
                 <Label htmlFor="email" className="text-right">
                   Email
                 </Label>
-                <Input name="email" id="email" className="col-span-3" />
+                <Input name="email" id="email" inputMode="email" autoComplete="off" autoCapitalize="none" className="col-span-3" />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
                 <div />

@@ -17,6 +17,7 @@ const PasswordChangeForm = () => {
       <Input
         type="password"
         name="password"
+        autoComplete="new-password"
         placeholder={t("placeholder")}
         defaultValue={actionState.payload?.get("password") as string}
       />

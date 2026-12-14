@@ -20,12 +20,16 @@ const SignInForm = ({ searchParams }: SignInFormProps) => {
     <Form action={action} actionState={actionState}>
       <Input
         name="email"
+        inputMode="email"
+        autoComplete="email"
+        autoCapitalize="none"
         placeholder={t("email-placeholder")}
         defaultValue={actionState.payload?.get("email") as string}
       />
       <FieldError actionState={actionState} name="email" />
       <Input
         name="password"
+        autoComplete="current-password"
         placeholder={t("password-placeholder")}
         defaultValue={actionState.payload?.get("password") as string}
         type="password"

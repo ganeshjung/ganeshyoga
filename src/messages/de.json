@@ -270,8 +270,8 @@
     "you-have-successfully-verified": "Du bist jetzt unter Deiner Email <b>{email}</b> bei <b>{organization}</b> registriert.",
     "we-hope-to-see-you": "Wir hoffen, Dich bald bei uns begrüßen zu dürfen!",
     "subject": "Willkommen bei {organization}, {username}",
-    "book-text": "Über die Schaltfläche unten kommst Du direkt zur Buchung.",
-    "book-now": "Jetzt buchen",
+    "book-text": "Über die Schaltfläche unten kannst Du Dich anmelden und Kurse buchen.",
+    "book-now": "Jetzt anmelden",
     "my-bookings-text": "Nach einer erfolgreichen Buchung findest Du Deine Buchungsdaten in der App unter <b>Meine Buchungen</b>."
   },
   "emailVerification": {
@@ -831,14 +831,6 @@
     "full": "voll",
     "no-booking-info-available": "Info nicht verfügbar"
   },
-  "WelcomeAfterRegistrationPage": {
-    "welcome-text": "Willkommen {username}",
-    "you-have-successfully-verified": "Du hast Deine Email <b>{email}</b> verifiziert und bist jetzt erfolgreich bei <b>{organization}</b> registriert und angemeldet.",
-    "we-hope-to-see-you": "Wir hoffen, Dich bald bei uns begrüßen zu dürfen!",
-    "book-text": "Über die Schaltfläche unten kommst Du direkt zur Buchung.",
-    "book-now": "Jetzt buchen",
-    "my-bookings-text": "Nach einer erfolgreichen Buchung findest Du Deine Buchungsdaten unter dem Menüpunkt <b>Meine Buchungen</b>."
-  },
   "EmailInvitationText": {
     "subject": "Einladung zu {organization}",
     "text": "Hallo Yogi, {inviter} hat Dich zu <b>{organization}</b> eingeladen. Klicke auf die Schaltfläche unten, um die Einladung anzunehmen.",
@@ -881,6 +873,7 @@
     "newSlotDate": "Neuer Termin",
     "cancelReason": "Absagegrund",
     "verificationLink": "Bestätigungslink",
+    "signInLink": "Zur Anmeldung",
     "bookingLink": "Zur Buchung",
     "myBookingsLink": "Meine Buchungen",
     "resetLink": "Passwort zurücksetzen",

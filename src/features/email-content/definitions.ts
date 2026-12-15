@@ -41,15 +41,15 @@ export const EMAIL_DEFINITIONS: Record<EmailType, EmailDefinition> = {
   },
   welcome: {
     variables: ["username", "email", "organization"],
-    // the chosen slot (sign-up from a slot link, e.g. the goa snippet), else "Kurse buchen"
-    links: ["bookingLink"],
+    // the sign-in page, with the chosen slot (sign-up from a slot link, e.g. the goa snippet)
+    links: ["signInLink"],
     requiredVariables: [],
     requiredLinks: [],
     sampleValues: {
       username: "Helmut",
       email: "helmut@example.com",
       organization: "Ganeshyoga",
-      bookingLink: sampleLink,
+      signInLink: sampleLink,
     },
   },
   "password-reset": {

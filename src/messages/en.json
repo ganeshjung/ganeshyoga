@@ -270,8 +270,8 @@
     "you-have-successfully-verified": "You are successfully registered with account <b>{email}</b> and <b>{organization}</b>.",
     "we-hope-to-see-you": "We hope to see you soon!",
     "subject": "Welcome to {organization}, {username}",
-    "book-text": "Use the button below to go straight to booking.",
-    "book-now": "Book now",
+    "book-text": "Use the button below to sign in and book courses.",
+    "book-now": "Sign in now",
     "my-bookings-text": "After booking you will find your booking information in the app under <b>My bookings</b>."
   },
   "emailVerification": {
@@ -836,14 +836,6 @@
     "full": "full",
     "no-booking-info-available": "Info not available"
   },
-  "WelcomeAfterRegistrationPage": {
-    "welcome-text": "Welcome {username}",
-    "you-have-successfully-verified": "You have verifified your email <b>{email}</b> and are now successfully registered at and logged-in to <b>{organization}</b>.",
-    "we-hope-to-see-you": "We hope to see you soon!",
-    "book-text": "Use the button below to go straight to booking.",
-    "book-now": "Book now",
-    "my-bookings-text": "After booking you will find your booking information under the menu item <b>My bookings</b>."
-  },
   "EmailInvitationText": {
     "subject": "Invitation to {organization}",
     "text": "Hello Yogi, {inviter} invited you to join <b>{organization}</b>. Click the button below to accept the invitation.",
@@ -886,6 +878,7 @@
     "newSlotDate": "New date",
     "cancelReason": "Reason for cancellation",
     "verificationLink": "Verification link",
+    "signInLink": "To sign-in",
     "bookingLink": "To the booking",
     "myBookingsLink": "My bookings",
     "resetLink": "Reset password",

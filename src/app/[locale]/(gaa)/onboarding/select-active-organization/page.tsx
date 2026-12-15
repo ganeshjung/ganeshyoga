@@ -10,7 +10,7 @@ import { isSingleOrganizationMode } from "@/features/configuration/queries/is-si
 import { OrganizationList } from "@/features/organization/components/organization-list"
 import { getOrganizationsByUser } from "@/features/organization/queries/get-organizations-by-user"
 import { Link, redirect } from "@/i18n/navigation"
-import { onboardingPath, organizationsPath, slotBookPath, welcomeAfterRegistrationPath } from "@/paths"
+import { onboardingPath, organizationsPath, slotBookPath, slotsPath } from "@/paths"
 
 type SelectActiveOrganizationPageProps = {
   params: Promise<{ locale: string }>
@@ -31,7 +31,7 @@ const SelectActiveOrganizationPage = async ({ params, searchParams }: SelectActi
       if (parsedSearchParams.slotId) {
         return redirect({ href: slotBookPath(parsedSearchParams.slotId), locale })
       }
-      return redirect({ href: welcomeAfterRegistrationPath(), locale })
+      return redirect({ href: slotsPath(), locale })
     }
     return redirect({ href: organizationsPath(), locale })
   }

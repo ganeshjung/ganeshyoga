@@ -1,5 +1,5 @@
 import { sendSystemEmail } from "@/features/email-content/emails/send-system-email"
-import { slotBookPath, slotsPath } from "@/paths"
+import { signInPath } from "@/paths"
 import { getBaseUrl } from "@/utils/url"
 
 type sendWelcomeEmailArgs = {
@@ -11,13 +11,14 @@ type sendWelcomeEmailArgs = {
 export const sendWelcomeEmail = async (args: sendWelcomeEmailArgs) => {
   const { username, organizationName, email, slotId = undefined } = args
 
-  // one link: the slot chosen before sign-up (e.g. from the goa snippet), else "Kurse buchen"
-  const bookingLink = getBaseUrl() + (slotId ? slotBookPath(slotId) : slotsPath())
+  // the sign-in page; with the slot chosen before sign-up (e.g. from the goa snippet),
+  // sign-in leads on to that slot
+  const signInLink = getBaseUrl() + signInPath(slotId)
 
   return await sendSystemEmail({
     type: "welcome",
     to: email,
     variables: { username, email, ...(organizationName ? { organization: organizationName } : {}) },
-    links: { bookingLink },
+    links: { signInLink },
   })
 }

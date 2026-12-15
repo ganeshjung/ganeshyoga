@@ -75,7 +75,7 @@ export const getDefaultEmailContent = (type: EmailType, locale: EmailLocale): Em
           h(2, `${t["welcome-text"]}!`),
           p(t["you-have-successfully-verified"]),
           p(t["book-text"]),
-          button("bookingLink", t["book-now"]),
+          button("signInLink", t["book-now"]),
           p(t["my-bookings-text"]),
           h(3, t["we-hope-to-see-you"]),
         ),

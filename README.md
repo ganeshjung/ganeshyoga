@@ -387,7 +387,7 @@ Admins edit the texts of the system emails under **Studio verwalten > E-Mails**,
 | Email | Sent when |
 | ----- | --------- |
 | `email-verification` | after sign-up (contains the verification code) |
-| `welcome` | after the email address is verified |
+| `welcome` | after the email address is verified (button to the sign-in page, keeps the chosen slot) |
 | `password-reset` | after "forgot password" and when changing the password |
 | `invitation` | an admin invites someone to the studio |
 | `slot-updated` / `slot-times-changed` / `slot-cancelled` | a booked slot changes, is rescheduled or cancelled by the studio |
@@ -455,6 +455,7 @@ Only one server can use port 3000. Locally, stop either `npm run dev` or the PM2
 
 | Version | Change |
 | ------- | ------ |
+| GBS-0019 | welcome email links to the sign-in page (with the chosen slot, sign-in leads on to it) instead of straight to booking; welcome page after registration removed, new users land on Kurse buchen |
 | GBS-0016 | welcome page after registration with one button (chosen slot, else Kurse buchen) instead of three links, like the welcome email |
 | GBS-0015 | email texts editable per studio under Studio verwalten > E-Mails (Tiptap editor, table `EmailContent`, default texts from `src/messages`); one layout for all system emails; slot notifications split into updated/rescheduled/cancelled, show start and end time; welcome email with one button (chosen slot, else Kurse buchen) instead of three links |
 | GBS-0014 | a slot opened from outside (e.g. the goa snippet) is kept through sign-in, sign-up, email verification (code and link) and password forgot/reset; password reset page fixed (its link returned 404) |

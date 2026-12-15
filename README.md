@@ -455,6 +455,7 @@ Only one server can use port 3000. Locally, stop either `npm run dev` or the PM2
 
 | Version | Change |
 | ------- | ------ |
+| GBS-0020 | Meine Buchungen: cancelled bookings hidden by default; checkbox "Stornierte zeigen" below the date filter, shown only if the date range has cancelled bookings |
 | GBS-0019 | welcome email links to the sign-in page (with the chosen slot, sign-in leads on to it) instead of straight to booking; welcome page after registration removed, new users land on Kurse buchen |
 | GBS-0016 | welcome page after registration with one button (chosen slot, else Kurse buchen) instead of three links, like the welcome email |
 | GBS-0015 | email texts editable per studio under Studio verwalten > E-Mails (Tiptap editor, table `EmailContent`, default texts from `src/messages`); one layout for all system emails; slot notifications split into updated/rescheduled/cancelled, show start and end time; welcome email with one button (chosen slot, else Kurse buchen) instead of three links |

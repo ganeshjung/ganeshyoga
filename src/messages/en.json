@@ -44,6 +44,9 @@
     "from-date": "Slot(s) from:",
     "to-date": "until:"
   },
+  "BookingCancelledFilter": {
+    "show-cancelled": "Show cancelled"
+  },
   "BookingItem": {
     "occur-date": "Date:",
     "booked-by": "booked-by",

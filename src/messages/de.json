@@ -44,6 +44,9 @@
     "from-date": "Termin(e) von:",
     "to-date": "bis:"
   },
+  "BookingCancelledFilter": {
+    "show-cancelled": "Stornierte zeigen"
+  },
   "BookingItem": {
     "occur-date": "Termin:",
     "booked-by": "gebucht von:",

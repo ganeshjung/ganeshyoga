@@ -1,3 +1,4 @@
+import { BookingStatus } from "@prisma/client"
 import { getAuth } from "@/features/auth/actions/get-auth"
 import { getActiveOrganization } from "@/features/organization/queries/get-active-organization"
 import { prisma } from "@/lib/prisma"
@@ -17,6 +18,7 @@ export const getBookings = async (
       count: 0,
       hasNextPage: false,
     },
+    cancelledCount: 0,
   }
   // user not logged in
   if (!user) {
@@ -44,7 +46,7 @@ export const getBookings = async (
     toDate = new Date(searchParams.toDate)
   }
 
-  const where = {
+  const baseWhere = {
     userId,
     ...(byOrganization && activeOrganization
       ? {
@@ -58,11 +60,13 @@ export const getBookings = async (
       },
     },
   }
+  const where = searchParams.showCancelled ? baseWhere : { ...baseWhere, status: BookingStatus.BOOKED }
+  const cancelledWhere = { ...baseWhere, status: { not: BookingStatus.BOOKED } }
 
   const skip = searchParams.page * searchParams.size
   const take = searchParams.size
 
-  const [bookings, count] = await prisma.$transaction([
+  const [bookings, count, cancelledCount] = await prisma.$transaction([
     prisma.booking.findMany({
       where,
       skip,
@@ -99,6 +103,9 @@ export const getBookings = async (
     prisma.booking.count({
       where,
     }),
+    prisma.booking.count({
+      where: cancelledWhere,
+    }),
   ])
 
   return {
@@ -107,5 +114,7 @@ export const getBookings = async (
       count,
       hasNextPage: count > skip + take,
     },
+    // cancelled bookings in the date range, the checkbox is shown only if there are any
+    cancelledCount,
   }
 }

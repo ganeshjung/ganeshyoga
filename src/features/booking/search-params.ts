@@ -1,4 +1,4 @@
-import { createSearchParamsCache, parseAsInteger, parseAsIsoDate, parseAsString } from "nuqs/server"
+import { createSearchParamsCache, parseAsBoolean, parseAsInteger, parseAsIsoDate, parseAsString } from "nuqs/server"
 
 export const searchParser = parseAsString.withDefault("").withOptions({
   shallow: false,
@@ -23,6 +23,12 @@ export const dateFilterParser = {
   }),
 }
 
+// cancelled bookings are hidden unless the checkbox "Stornierte zeigen" is on
+export const showCancelledParser = parseAsBoolean.withDefault(false).withOptions({
+  shallow: false,
+  clearOnDefault: true,
+})
+
 export const paginationParser = {
   page: parseAsInteger.withDefault(0),
   size: parseAsInteger.withDefault(10),
@@ -46,6 +52,7 @@ export const sortOptions = {
 export const searchParamsCache = createSearchParamsCache({
   search: searchParser,
   ...dateFilterParser,
+  showCancelled: showCancelledParser,
   ...paginationParser,
   ...sortParser,
 })

@@ -667,10 +667,6 @@
     "sorry-no-slot-editing-possible-because-of-actual-bookings": "Sorry, but editing isn't possible on this page, because of actual bookings. Try on 'Update Schedule Page'.",
     "go-to-update-schedule-page": "Try on 'Update Schedule Page'"
   },
-  "SlotEventFilterCheckbox": {
-    "filter-events": "Yogateacher Courses",
-    "filter-events-text": "Show Yogateacher Courses and Events only"
-  },
   "SlotItem": {
     "length-in-minutes": "Duration:",
     "end-date": " End Date:",

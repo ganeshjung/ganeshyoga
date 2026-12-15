@@ -7,7 +7,6 @@ import { getAllOrganizations } from "@/features/organization/queries/get-all-org
 import { getCourseSlots } from "@/features/slot/queries/get-course-slots"
 import { ParsedSearchParams } from "@/features/slot/search-params"
 import { SlotCourseFilterSelect } from "../slot-course-filter-select"
-import { SlotEventFilterCheckbox } from "../slot-event-filter-checkbox"
 import { SlotOrganizationFilterSelect } from "../slot-organization-filter-select"
 import { SlotPagination } from "../slot-pagination"
 import { SlotItem } from "./slot-item"
@@ -22,7 +21,6 @@ type SlotListWithFilterProps = {
   planerBookingInfoFlag?: boolean
   cardAsLinkFlag?: boolean
   slotUpdateButtonsFlag?: boolean
-  eventFilterFlag?: boolean
 }
 
 const SlotListWithFilter = async ({
@@ -35,7 +33,6 @@ const SlotListWithFilter = async ({
   planerBookingInfoFlag = false,
   cardAsLinkFlag = false,
   slotUpdateButtonsFlag = false,
-  eventFilterFlag = true,
 }: SlotListWithFilterProps) => {
   const { user } = await getAuth()
   const t = await getTranslations("SlotListWithFilter")
@@ -80,11 +77,6 @@ const SlotListWithFilter = async ({
       <div className="w-full max-w-105 flex gap-x-2">
         <SlotCourseFilterSelect options={courseFilterOptions} />
       </div>
-      {eventFilterFlag ? (
-        <div className="w-full max-w-105 flex gap-x-2">
-          <SlotEventFilterCheckbox />
-        </div>
-      ) : null}
 
       <div className="w-full max-w-105 flex-1 flex flex-col gap-y-4">
         {slots.length ? (

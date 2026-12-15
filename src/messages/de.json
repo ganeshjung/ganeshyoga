@@ -678,10 +678,6 @@
     "from-date": "Termin(e) von:",
     "to-date": "bis:"
   },
-  "SlotEventFilterCheckbox": {
-    "filter-events": "Yogalehrer Schulungen",
-    "filter-events-text": "Nur Yogalehrer-Schulungen und mehrtägige Events  anzeigen"
-  },
   "SlotDeleteAndCancelForm": {
     "cancel-reason": "Stornierungsgrund",
     "cancel-reason-description": "Bitte gib den Stornierungsgrund an!",

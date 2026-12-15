@@ -2,7 +2,6 @@ import { getTranslations } from "next-intl/server"
 import { Placeholder } from "@/components/placeholder"
 import { getCourseSlots } from "@/features/slot/queries/get-course-slots"
 import { ParsedSearchParams } from "@/features/slot/search-params"
-// import { SlotEventFilterCheckbox } from "../slot-event-filter-checkbox"
 import { SlotPagination } from "../slot-pagination"
 import { SlotItem } from "./slot-item"
 
@@ -33,10 +32,6 @@ const SlotListForGoa = async ({
 
   return (
     <div className="flex-1 flex flex-col items-center gap-y-4 animate-fade-from-top">
-      {/* <div className="w-full max-w-105 flex gap-x-2">
-        <SlotEventFilterCheckbox />
-      </div> */}
-
       <div className="w-full max-w-105 flex-1 flex flex-col gap-y-2">
         {slots.length ? (
           slots.map(async (slot) => {

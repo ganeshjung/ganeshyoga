@@ -92,7 +92,7 @@
   },
   "CourseSlotItem": {
     "hint": "Hinweis:",
-    "instructor": "Trainer*in:",
+    "instructor": "Kursleiter/in:",
     "location": "Wo?:",
     "total-booked": "Aktuelle Buchungen:"
   },
@@ -134,14 +134,14 @@
     "content": "Hinweis (optional)",
     "placeholder-content": "Gib den Teilnehmern einen Hinweis ...",
     "placeholder-location": "Wähle einen Standort ...",
-    "placeholder-instructor": "Wähle eine Trainer*in ...",
+    "placeholder-instructor": "Wähle eine Kursleiter/in ...",
     "number-of-slots": "Wieviele Termine?",
     "from-date": "Von",
     "to-date": "Bis",
     "start-time": "Beginn",
     "length-in-minutes": "Dauer",
     "total-capacity": "Max. Teilnehmer",
-    "instructor": "Trainer*in",
+    "instructor": "Kursleiter/in",
     "location": "Standort",
     "create-slots": "Termine erzeugen"
   },
@@ -151,7 +151,7 @@
   },
   "createInstructor": {
     "is-required": "Wird benötigt",
-    "SUCCESS-Instructor-data-created": "Trainer*innen Daten erzeugt"
+    "SUCCESS-Instructor-data-created": "Kursleiterdaten erzeugt"
   },
   "createInvitation": {
     "ERROR-User-is-already-a-member-of-this-organization": "Benutzer ist bereits Mitglied dieser Organisation",
@@ -162,14 +162,14 @@
     "content": "Hinweis (optional)",
     "placeholder-content": "Gib den Teilnehmern einen Hinweis ...",
     "placeholder-location": "Wähle einen Standort ...",
-    "placeholder-instructor": "Wähle eine Trainer*in ...",
+    "placeholder-instructor": "Wähle eine Kursleiter/in ...",
     "number-of-slots": "Wieviele Termine?",
     "from-date": "Von",
     "to-date": "Bis",
     "start-time": "Beginn",
     "length-in-minutes": "Dauer",
     "total-capacity": "Max. Teilnehmer",
-    "instructor": "Trainer*in",
+    "instructor": "Kursleiter/in",
     "location": "Standort",
     "create-slots": "Termine erzeugen",
     "weekday": "Wochentag",
@@ -224,7 +224,7 @@
   },
   "deleteInstructor": {
     "ERROR-Not-authorized": "Nicht zugriffsberechtigt",
-    "MESSAGE-Instructor-deleted": "Trainerdaten gelöscht"
+    "MESSAGE-Instructor-deleted": "Kursleiterdaten gelöscht"
   },
   "deleteMembership": {
     "ERROR-You-cannot-delete-the-last-membership": "Du kannst die letzte Mitgliedschaft einer Organisation nicht löschen.",
@@ -359,29 +359,29 @@
   },
   "InstructorCreateButton": {
     "create-instructor": "Neu",
-    "title": "Erzeuge Trainerdaten",
-    "description": "Erzeuge neue Namensdaten für Trainer*in",
+    "title": "Erzeuge Kursleiterdaten",
+    "description": "Erzeuge neue Namensdaten für Kursleiter/in",
     "nick-name": "Name (Kurzform)",
     "long-name": "Vor- und Zuname",
     "create": "Sichern",
     "cancel": "Abbrechen"
   },
   "InstructorsPage": {
-    "title": "Trainer*innen",
-    "description": "Verwalte die Namensdaten der Trainer*innen",
+    "title": "Kursleiter/innen",
+    "description": "Verwalte die Namensdaten der Kursleiter/innen",
     "ERROR-organization-not-found": "Studio nicht gefunden"
   },
   "InstructorsEditPage": {
-    "title": "Trainer*innendaten",
-    "description": "Verwalte die Namensdaten der Trainer*innen",
+    "title": "Kursleiterdaten",
+    "description": "Verwalte die Namensdaten der Kursleiter/innen",
     "ERROR-organization-not-found": "Studio nicht gefunden"
   },
   "InstructorEditPage": {
-    "title": "Trainer*in",
-    "description": "Bearbeite die Merkmale der Trainer*in",
-    "card-title": "Bearbeite Daten der Trainer*in",
-    "card-description": "Bearbeite Daten der Trainer*in",
-    "ERROR-instructor-not-found": "Trainer*in nicht gefunden."
+    "title": "Kursleiter/in",
+    "description": "Bearbeite die Merkmale der Kursleiter/in",
+    "card-title": "Bearbeite Daten der Kursleiter/in",
+    "card-description": "Bearbeite Daten der Kursleiter/in",
+    "ERROR-instructor-not-found": "Kursleiter/in nicht gefunden."
   },
   "InstructorEditForm": {
     "nick-name": "Kurzname",
@@ -391,7 +391,7 @@
   "InstructorList": {
     "nick-name": "Kurzname",
     "long-name": "Name",
-    "MESSAGE-no-instructors-for-this-organization": "Für dein Studio liegen keine Trainerdaten vor."
+    "MESSAGE-no-instructors-for-this-organization": "Für dein Studio liegen keine Kursleiterdaten vor."
   },
   "LocaleLayout": {
     "title": "GaneshYoga Buchungssystem (GBS)",
@@ -519,7 +519,7 @@
   "OrganizationTabs": {
     "memberships": "Mitglieder",
     "credentials": "Zugangsdaten",
-    "instructors": "Trainer*innen",
+    "instructors": "Kursleiter/innen",
     "invitations": "Einladungen",
     "locations": "Standorte",
     "emails": "E-Mails"
@@ -549,7 +549,7 @@
   },
   "PasswordForgotPage": {
     "title": "Passwort vergessen",
-    "description": "Gib Deine Emailadresse ein, um Dein Passwort zurückzusetzen."
+    "description": "Bitte gib Deine Emailadresse ein, um Dein Passwort zurückzusetzen."
   },
   "PasswordPage": {
     "title": "Passwort",
@@ -629,7 +629,7 @@
   },
   "SignInPage": {
     "title": "Anmelden",
-    "description": "Melde Dich bei Deinem Account an",
+    "description": "Bitte melde Dich bei Deinem Account an.",
     "no-account-yet": "Du hast noch keinen Account?",
     "forgot-password": "Passwort vergessen?"
   },
@@ -647,7 +647,7 @@
   },
   "SignUpPage": {
     "title": "Registrieren",
-    "description": "Erstelle Deinen Account",
+    "description": "Bitte erstelle Deinen Account.",
     "have-an-account": "Du hast schon einen Account? Melde Dich an!"
   },
   "SlotEditPage": {
@@ -662,7 +662,7 @@
     "length-in-minutes": "Dauer:",
     "end-date": "Ende:",
     "hint": "Hinweis:",
-    "instructor": "Trainer*in:",
+    "instructor": "Kursleiter/in:",
     "location": "Wo?:",
     "total-booked": "Akt. Buchungen:",
     "total-capacity": "max. Teilnehmer:",
@@ -723,14 +723,14 @@
     "content": "Hinweis (optional)",
     "placeholder-content": "Gib den Teilnehmern einen Hinweis ...",
     "placeholder-location": "Wähle einen Standort ...",
-    "placeholder-instructor": "Wähle eine Trainer*in ...",
+    "placeholder-instructor": "Wähle eine Kursleiter/in ...",
     "end-date": "Endtermin",
     "end-time": "Ende",
     "length-in-minutes": "Dauer(min.)",
     "occur-date": "Termin",
     "start-time": "Beginn",
     "total-capacity": "Max. Teiln.",
-    "instructor": "Trainer*in",
+    "instructor": "Kursleiter/in",
     "location": "Standort",
     "message-to-bookers": "Buchende benachrichtigen?",
     "message-to-bookers-text": "Wenn ausgewählt, werden die Buchenden per Email über die Änderungen benachrichtigt.",
@@ -740,14 +740,14 @@
     "content": "Hinweis (optional)",
     "placeholder-content": "Gib den Teilnehmern einen Hinweis ...",
     "placeholder-location": "Wähle einen Standort ...",
-    "placeholder-instructor": "Wähle eine Trainer*in ...",
+    "placeholder-instructor": "Wähle eine Kursleiter/in ...",
     "length-in-minutes": "Dauer(min.)",
     "occur-date": "Anfangstermin",
     "start-time": "Beginn",
     "end-date": "Endtermin",
     "end-time": "Ende",
     "total-capacity": "Max. Teiln.",
-    "instructor": "Trainer*in",
+    "instructor": "Kursleiter/in",
     "location": "Standort",
     "slot": "Sichern",
     "edit": "Aktualisieren"
@@ -774,7 +774,7 @@
   },
   "updateInstructor": {
     "is-required": "Wird benötigt",
-    "instructor-updated": "Trainerdaten aktualisiert."
+    "instructor-updated": "Kursleiterdaten aktualisiert."
   },
   "updateLocation": {
     "is-required": "Wird benötigt",

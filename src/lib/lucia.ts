@@ -1,16 +1,22 @@
 import { hashToken } from "@/utils/crypto"
 import { prisma } from "./prisma"
 
-const SESSION_REFRESH_INTERVAL_MS = 1000 * 60 * 60 * 24 * 15 // 15 days
-const SESSION_MAX_DURATION_MS = SESSION_REFRESH_INTERVAL_MS * 2 // 30 days
+// a session expires after this time without activity:
+// 30 days with "Auf diesem Gerät eingeloggt bleiben" (persistent), else 2 hours
+const PERSISTENT_SESSION_DURATION_MS = 1000 * 60 * 60 * 24 * 30 // 30 days
+const SHORT_SESSION_DURATION_MS = 1000 * 60 * 60 * 2 // 2 hours
 
-export const createSession = async (sessionToken: string, userId: string) => {
+const sessionDuration = (persistent: boolean) =>
+  persistent ? PERSISTENT_SESSION_DURATION_MS : SHORT_SESSION_DURATION_MS
+
+export const createSession = async (sessionToken: string, userId: string, persistent: boolean) => {
   const sessionId = hashToken(sessionToken)
 
   const session = {
     id: sessionId,
     userId,
-    expiresAt: new Date(Date.now() + SESSION_MAX_DURATION_MS),
+    persistent,
+    expiresAt: new Date(Date.now() + sessionDuration(persistent)),
   }
 
   await prisma.session.create({
@@ -49,9 +55,11 @@ export const validateSession = async (sessionToken: string) => {
     return { session: null, user: null }
   }
 
-  // if 15 days are left until the session expires, refresh the session
-  if (Date.now() >= session.expiresAt.getTime() - SESSION_REFRESH_INTERVAL_MS) {
-    session.expiresAt = new Date(Date.now() + SESSION_MAX_DURATION_MS)
+  // on activity, once less than half of the duration is left, extend the session
+  // (not on every request, to save database writes)
+  const duration = sessionDuration(session.persistent)
+  if (Date.now() >= session.expiresAt.getTime() - duration / 2) {
+    session.expiresAt = new Date(Date.now() + duration)
 
     await prisma.session.update({
       where: {

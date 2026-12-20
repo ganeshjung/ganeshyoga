@@ -142,6 +142,9 @@ model User {
 model Session {
   id        String   @id
   expiresAt DateTime
+  // "Auf diesem Gerät eingeloggt bleiben": 30 days without activity, else 2 hours.
+  // Default true only for sessions from before GBS-0024; createSession always sets it.
+  persistent Boolean @default(true)
   userId    String
   user      User     @relation(references: [id], fields: [userId], onDelete: Cascade)
 

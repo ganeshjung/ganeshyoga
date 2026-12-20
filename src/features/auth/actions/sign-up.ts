@@ -90,9 +90,10 @@ export const signUp = async (_actionState: ActionState, formData: FormData) => {
     await sendEmailVerification(user.username, user.email, verificationLink, verificationCode)
 
     const sessionToken = generateRandomToken()
-    const session = await createSession(sessionToken, user.id)
+    // short session after sign-up; "eingeloggt bleiben" is offered only at sign-in
+    await createSession(sessionToken, user.id, false)
 
-    await setSessionCookie(sessionToken, session.expiresAt)
+    await setSessionCookie(sessionToken, false)
   } catch (error) {
     if (error instanceof PrismaClientKnownRequestError) {
       return toActionState("ERROR", t("ERROR-Either-email-or-username-is-already-in-use"), formData)

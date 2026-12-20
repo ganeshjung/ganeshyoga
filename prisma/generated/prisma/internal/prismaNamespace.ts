@@ -1753,6 +1753,7 @@ export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof User
 export const SessionScalarFieldEnum = {
   id: 'id',
   expiresAt: 'expiresAt',
+  persistent: 'persistent',
   userId: 'userId'
 } as const
 

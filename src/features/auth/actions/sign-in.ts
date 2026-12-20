@@ -26,10 +26,15 @@ export const signIn = async (_actionState: ActionState, formData: FormData) => {
       .min(6, { message: t("MESSAGE-Password-length-at-least-6-characters") })
       .max(191),
     slotId: z.string().optional().transform(toSlotId),
+    // checkbox "Auf diesem Gerät eingeloggt bleiben", sent as "on" when checked
+    rememberMe: z
+      .string()
+      .optional()
+      .transform((value) => value === "on"),
   })
   let outerSlotId = ""
   try {
-    const { email, password, slotId } = signInSchema.parse(Object.fromEntries(formData))
+    const { email, password, slotId, rememberMe } = signInSchema.parse(Object.fromEntries(formData))
 
     outerSlotId = slotId
     const user = await prisma.user.findUnique({
@@ -47,9 +52,9 @@ export const signIn = async (_actionState: ActionState, formData: FormData) => {
     }
 
     const sessionToken = generateRandomToken()
-    const session = await createSession(sessionToken, user.id)
+    const session = await createSession(sessionToken, user.id, rememberMe)
 
-    await setSessionCookie(sessionToken, session.expiresAt)
+    await setSessionCookie(sessionToken, rememberMe)
 
     //  activeMembership is blocked
     const activeMembership = await getActiveMembership()

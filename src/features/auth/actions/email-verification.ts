@@ -59,9 +59,10 @@ export const emailVerification = async (_actionState: ActionState, formData: For
     }
 
     const sessionToken = generateRandomToken()
-    const session = await createSession(sessionToken, user.id)
+    // short session after sign-up; "eingeloggt bleiben" is offered only at sign-in
+    await createSession(sessionToken, user.id, false)
 
-    await setSessionCookie(sessionToken, session.expiresAt)
+    await setSessionCookie(sessionToken, false)
   } catch (error) {
     return fromErrorToActionState(error, formData)
   }

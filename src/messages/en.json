@@ -630,7 +630,8 @@
   "SignInForm": {
     "email-placeholder": "Email",
     "password-placeholder": "Password",
-    "log-in": "Log In"
+    "log-in": "Log In",
+    "remember-me": "Keep me signed in on this device"
   },
   "SignInPage": {
     "title": "Log In",

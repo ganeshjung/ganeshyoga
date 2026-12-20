@@ -625,7 +625,8 @@
   "SignInForm": {
     "email-placeholder": "Email",
     "password-placeholder": "Passwort",
-    "log-in": "Anmelden"
+    "log-in": "Anmelden",
+    "remember-me": "Auf diesem Gerät eingeloggt bleiben"
   },
   "SignInPage": {
     "title": "Anmelden",

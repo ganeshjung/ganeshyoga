@@ -85,7 +85,8 @@ const SlotItem = ({
           <span className="font-semibold">{t("hint")}</span> {slot.content}
         </div>
       ) : null}
-      {userBookingInfoFlag ? (
+      {/* the line "Auslastung" only once someone has booked and a capacity is set */}
+      {userBookingInfoFlag && slot.totalBooked && slot.totalCapacity ? (
         <div className="text-muted-foreground">
           <Separator />
           <div className="mt-2 flex">

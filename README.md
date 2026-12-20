@@ -455,6 +455,7 @@ Only one server can use port 3000. Locally, stop either `npm run dev` or the PM2
 
 | Version | Change |
 | ------- | ------ |
+| GBS-0023 | slot boxes for booking: line "Auslastung" only once someone has booked and a capacity is set; planner view unchanged |
 | GBS-0022 | German texts: "Trainer*in" -> "Kursleiter/in" everywhere; sign-in, sign-up and password forgot descriptions start with "Bitte" |
 | GBS-0021 | checkbox "Yogalehrer-Schulungen" removed from Kurse buchen and Programm bearbeiten (course dropdown is enough); the `events` URL parameter still works |
 | GBS-0020 | Meine Buchungen: cancelled bookings hidden by default; checkbox "Stornierte zeigen" below the date filter, shown only if the date range has cancelled bookings |

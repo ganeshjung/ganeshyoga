@@ -846,7 +846,7 @@
     "not-enough-bookings": "low",
     "good-utilization": "good",
     "nearly-full": "nearly full",
-    "full": "full",
+    "full": "Waitlist",
     "no-booking-info-available": "Info not available",
     "of-which-reserved": "({reservations} of them reserved)",
     "waitlist": "waitlist {count}"

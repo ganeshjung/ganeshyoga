@@ -1,15 +1,27 @@
 import { useTranslations } from "next-intl"
 import { MIN_PARTICIPANTS } from "@/features/slot/constants"
+import { occupiedPlaces } from "@/features/slot/utils/slot-occupancy"
 import { Badge } from "./ui/badge"
 
 type UtilizationMeterProps = {
   totalBooked: number | null
   totalCapacity: number | null
+  // places booked outside the booking system, they count as occupied
+  reservations?: number
+  totalWaitlisted?: number
   planerInfoFlag?: boolean
 }
 
-const UtilizationMeter = ({ totalBooked, totalCapacity, planerInfoFlag = false }: UtilizationMeterProps) => {
+const UtilizationMeter = ({
+  totalBooked: bookings,
+  totalCapacity,
+  reservations = 0,
+  totalWaitlisted = 0,
+  planerInfoFlag = false,
+}: UtilizationMeterProps) => {
   const t = useTranslations("UtilizationMeter")
+  // occupied places: real bookings plus reservations
+  const totalBooked = occupiedPlaces({ totalBooked: bookings, reservations })
   const SLOT_UTILIZATION_LABELS = {
     NO_BOOKINGS: t("no-bookings"),
     NOT_ENOUGH_BOOKINGS: t("not-enough-bookings"),
@@ -39,7 +51,9 @@ const UtilizationMeter = ({ totalBooked, totalCapacity, planerInfoFlag = false }
     <div className="text-muted-foreground">
       <div>
         {slotUtilization(totalBooked, totalCapacity)}{" "}
-        {planerInfoFlag ? `${totalBooked ? totalBooked : 0} / ${totalCapacity ? totalCapacity : 0}` : null}
+        {planerInfoFlag ? `${totalBooked} / ${totalCapacity ? totalCapacity : 0}` : null}
+        {planerInfoFlag && reservations > 0 ? ` ${t("of-which-reserved", { reservations })}` : null}
+        {planerInfoFlag && totalWaitlisted > 0 ? ` · ${t("waitlist", { count: totalWaitlisted })}` : null}
       </div>
     </div>
   )

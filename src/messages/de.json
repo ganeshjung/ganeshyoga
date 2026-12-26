@@ -38,7 +38,10 @@
   "BookingCreateForm": {
     "legal-notice-accepted": "Haftungsausschluß bestätigen",
     "legal-notice-text": "Ich werde weder die Yogalehrer noch die Yogaschule haftbar machen im Zusammenhang mit den Yogakursen bei Ganeshyoga, an denen ich teilnehme.",
-    "book": "Buchen"
+    "book": "Buchen",
+    "slot-full": "Diese Kurseinheit ist ausgebucht.",
+    "waitlist-text": "Du kannst Dich auf die Warteliste setzen. Wird ein Platz frei, rückst Du automatisch nach, bist dann fest gebucht und bekommst eine E-Mail.",
+    "book-waitlist": "Auf die Warteliste setzen"
   },
   "BookingDateFilter": {
     "from-date": "Termin(e) von:",
@@ -54,7 +57,10 @@
     "hint": "Hinweis:",
     "cancel": "Stornieren",
     "cancelled-on": "Storniert am:",
-    "cancel-reason": "Stornierungsgrund"
+    "cancel-reason": "Stornierungsgrund",
+    "waitlisted": "Warteliste",
+    "waitlisted-position": "Warteliste (Platz {position})",
+    "promoted-on": "Von der Warteliste nachgerückt am:"
   },
   "BookingList": {
     "no-bookings-found": "Keine Buchungen gefunden!"
@@ -123,8 +129,9 @@
     "ERROR-Not-authorized": "Nicht zugriffsberechtigt",
     "ERROR-Slot-archived": "Diese Kurseinheit kann nicht mehr gebucht werden.",
     "ERROR-User-is-already-booked": "Du hast diese Kurseinheit bereits gebucht.",
-    "ERROR-Slot-is-already-full": "Diese Kurseinheit ist schon ausgebucht.",
-    "SUCCESS-Booking-data-created": "Buchung erzeugt"
+    "SUCCESS-Booking-data-created": "Buchung erzeugt",
+    "ERROR-User-is-already-waitlisted": "Du stehst für diese Kurseinheit bereits auf der Warteliste.",
+    "SUCCESS-Waitlisted": "Du stehst auf der Warteliste (Platz {position}). Wird ein Platz frei, rückst Du automatisch nach und bekommst eine E-Mail."
   },
   "createDailySlots": {
     "SUCCESS-Slots-created": "Termine erzeugt!",
@@ -306,7 +313,8 @@
   "fromBookedToCancelledState": {
     "ERROR-Not-authorized": "Nicht zugriffsberechtigt",
     "ERROR-you-cannot-cancel-slot-in-the-past": "Eine Kurseinheit in der Vergangenheit kann nicht storniert werden.",
-    "SUCCESS-Booking-data-updated": "Buchung erfolgreich aktualisiert."
+    "SUCCESS-Booking-data-updated": "Buchung erfolgreich aktualisiert.",
+    "ERROR-booking-already-cancelled": "Diese Buchung ist bereits storniert."
   },
   "GenerateSlotsDailyPage": {
     "title": "Erzeuge tägliche Kurseinheiten",
@@ -488,7 +496,10 @@
     "booked-on": "Gebucht am:",
     "cancel": "Stornieren",
     "cancelled-on": "Storniert am:",
-    "cancel-reason": "Stornierungsgrund"
+    "cancel-reason": "Stornierungsgrund",
+    "waitlisted": "Warteliste",
+    "waitlisted-position": "Warteliste (Platz {position})",
+    "promoted-on": "Von der Warteliste nachgerückt am:"
   },
   "MyBookingPage": {
     "something-went-wrong": "Da ist etwas schief gelaufen! Tut uns leid!",
@@ -735,7 +746,8 @@
     "location": "Standort",
     "message-to-bookers": "Buchende benachrichtigen?",
     "message-to-bookers-text": "Wenn ausgewählt, werden die Buchenden per Email über die Änderungen benachrichtigt.",
-    "update": "Aktualisieren"
+    "update": "Aktualisieren",
+    "reservations": "Reservierungen"
   },
   "SlotUpsertForm": {
     "content": "Hinweis (optional)",
@@ -751,7 +763,8 @@
     "instructor": "Kursleiter/in",
     "location": "Standort",
     "slot": "Sichern",
-    "edit": "Aktualisieren"
+    "edit": "Aktualisieren",
+    "reservations": "Reservierungen"
   },
   "Slots": {
     "title": "Erzeuge Kurseinheit",
@@ -829,12 +842,22 @@
     "good-utilization": "gut",
     "nearly-full": "fast voll",
     "full": "voll",
-    "no-booking-info-available": "Info nicht verfügbar"
+    "no-booking-info-available": "Info nicht verfügbar",
+    "of-which-reserved": "(davon {reservations} reserviert)",
+    "waitlist": "Warteliste {count}"
   },
   "EmailInvitationText": {
     "subject": "Einladung zu {organization}",
     "text": "Hallo Yogi, {inviter} hat Dich zu <b>{organization}</b> eingeladen. Klicke auf die Schaltfläche unten, um die Einladung anzunehmen.",
     "accept-invitation": "Einladung annehmen"
+  },
+  "EmailWaitlistPromotedText": {
+    "subject": "Du bist nachgerückt: {courseTitle}",
+    "greeting": "Hallo {username}",
+    "a-place-became-free": "gute Nachricht: In der folgenden Kurseinheit ist ein Platz frei geworden. Du bist von der Warteliste nachgerückt und jetzt <b>fest gebucht</b>.",
+    "if-you-cannot-come": "Falls Du doch nicht teilnehmen kannst, storniere Deine Buchung bitte, damit der Platz an die nächste Person auf der Warteliste geht.",
+    "go-to-booking": "Zur Buchung",
+    "we-look-forward": "Wir freuen uns auf Dich!"
   },
   "EmailContentsPage": {
     "title": "E-Mails",
@@ -860,7 +883,9 @@
     "slot-times-changed": "Termin verschoben",
     "slot-times-changed-description": "an die Buchenden, wenn sich Beginn oder Ende eines Termins ändern",
     "slot-cancelled": "Termin abgesagt",
-    "slot-cancelled-description": "an die Buchenden, wenn das Studio einen Termin absagt"
+    "slot-cancelled-description": "an die Buchenden, wenn das Studio einen Termin absagt",
+    "waitlist-promoted": "Von der Warteliste nachgerückt",
+    "waitlist-promoted-description": "wenn ein Platz frei wird und jemand von der Warteliste automatisch fest gebucht wird"
   },
   "EmailContentVariables": {
     "username": "Name",

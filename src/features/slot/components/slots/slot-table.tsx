@@ -67,7 +67,11 @@ const SlotTable = async ({
                     <SlotLengthInMinutes lengthInMinutes={slot.lengthInMinutes ? slot.lengthInMinutes : 0} />
                   </TableCell>
                   <TableCell>
-                    <UtilizationMeter totalBooked={slot.totalBooked} totalCapacity={slot.totalCapacity} />
+                    <UtilizationMeter
+                      totalBooked={slot.totalBooked}
+                      totalCapacity={slot.totalCapacity}
+                      reservations={slot.reservations}
+                    />
                   </TableCell>
                 </TableRow>
               )

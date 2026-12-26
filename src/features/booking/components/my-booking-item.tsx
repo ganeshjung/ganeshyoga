@@ -68,6 +68,19 @@ const MyBookingItem = ({ booking, showSlotCardFlag = true }: MyBookingItemProps)
               <span className="font-semibold">{t("booked-on")} </span>
               {format(booking.createdAt, "Pp", { locale })}
             </div>
+            {booking.status === "WAITLISTED" ? (
+              <div className="text-amber-700 font-semibold">
+                {booking.waitlistPosition
+                  ? t("waitlisted-position", { position: booking.waitlistPosition })
+                  : t("waitlisted")}
+              </div>
+            ) : null}
+            {booking.promotedAt ? (
+              <div className="text-muted-foreground">
+                <span className="font-semibold">{t("promoted-on")} </span>
+                {format(booking.promotedAt, "Pp", { locale })}
+              </div>
+            ) : null}
             {booking.cancelledAt ? (
               <div className="text-muted-foreground">
                 <span className="font-semibold">{t("cancelled-on")} </span>
@@ -80,7 +93,7 @@ const MyBookingItem = ({ booking, showSlotCardFlag = true }: MyBookingItemProps)
                 {booking.cancelReason}
               </div>
             ) : null}
-            {booking.status === "BOOKED" ? cancelButtonLarge : null}
+            {booking.status === "BOOKED" || booking.status === "WAITLISTED" ? cancelButtonLarge : null}
           </CardContent>
         </Card>
       </div>

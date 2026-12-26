@@ -131,5 +131,19 @@ export const getDefaultEmailContent = (type: EmailType, locale: EmailLocale): Em
           button("myBookingsLink", notify["go-to-my-bookings"]),
         ),
       }
+    case "waitlist-promoted": {
+      const t = m.EmailWaitlistPromotedText
+      return {
+        subject: t.subject,
+        content: doc(
+          h(2, t["greeting"]),
+          p(t["a-place-became-free"]),
+          p("<b>{courseTitle}</b><br>{slotDate}"),
+          p(t["if-you-cannot-come"]),
+          button("bookingLink", t["go-to-booking"]),
+          h(3, t["we-look-forward"]),
+        ),
+      }
+    }
   }
 }

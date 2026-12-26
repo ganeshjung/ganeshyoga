@@ -24,7 +24,7 @@ export const deleteSlot = async (id: string) => {
   if (!slot) {
     return toActionState("ERROR", t("ERROR-Not-authorized"))
   }
-  const { allBookings: bookings, actualBookings: actualBookings } = await getBookingsOfSlot(slot.id, null)
+  const { allBookings: bookings, actualBookings, waitlistedBookings } = await getBookingsOfSlot(slot.id, null)
 
   try {
     if (bookings.length === 0) {
@@ -36,8 +36,9 @@ export const deleteSlot = async (id: string) => {
       return toActionState("SUCCESS", t("MESSAGE-Slot-deleted"))
     }
 
-    if (actualBookings.length === 0) {
-      prisma.slot.update({
+    // waitlist entries count like bookings: the slot has to be cancelled, which notifies them
+    if (actualBookings.length === 0 && waitlistedBookings.length === 0) {
+      await prisma.slot.update({
         where: { id },
         data: { status: "ARCHIVED" },
       })

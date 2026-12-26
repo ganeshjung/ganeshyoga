@@ -11,6 +11,8 @@ import { getSlot } from "@/features/slot/queries/get-slot"
 import { redirect } from "@/i18n/navigation"
 import { prisma } from "@/lib/prisma"
 import { mybookingsPath, slotsPath } from "@/paths"
+import { sendWaitlistPromotedEmails } from "../emails/send-waitlist-promoted-emails"
+import { bookSlot, PromotedBooking } from "../utils/slot-bookings"
 
 export const createBooking = async (slotId: string, _actionState: ActionState, formData: FormData) => {
   const t = await getTranslations("createBooking")
@@ -27,6 +29,8 @@ export const createBooking = async (slotId: string, _actionState: ActionState, f
     }),
   })
 
+  let waitlistPosition = 0
+  let promoted: PromotedBooking[] = []
   try {
     const { legalNoticeAccepted } = createBookingSchema.parse({
       legalNoticeAccepted: formData.get("legalNoticeAccepted"),
@@ -44,50 +48,33 @@ export const createBooking = async (slotId: string, _actionState: ActionState, f
       return toActionState("ERROR", t("ERROR-Slot-archived"))
     }
 
-    // Check, if there exists already a booking of this user for this slot.
-    const doublicate = await prisma.booking.findFirst({
-      where: {
-        slotId: slot.id,
-        userId: user.id,
-        status: "BOOKED",
-      },
+    const result = await bookSlot(prisma, {
+      slotId: slot.id,
+      userId: user.id,
+      organizationId: activeOrganization.id,
+      legalNoticeAccepted,
     })
 
-    if (doublicate) {
-      return toActionState("ERROR", t("ERROR-User-is-already-booked"))
+    if (!result.ok) {
+      return toActionState(
+        "ERROR",
+        result.alreadyStatus === "WAITLISTED" ? t("ERROR-User-is-already-waitlisted") : t("ERROR-User-is-already-booked"),
+      )
     }
-
-    // Check, if this slot is not full yet
-    const slotFull = !slot.totalBooked || !slot.totalCapacity ? false : slot.totalCapacity - slot.totalBooked <= 0
-
-    if (slotFull) {
-      return toActionState("ERROR", t("ERROR-Slot-is-already-full"))
-    }
-
-    await prisma.$transaction([
-      prisma.slot.update({
-        where: {
-          id: slot.id,
-        },
-        data: {
-          totalBooked: !slot.totalBooked ? 1 : slot.totalBooked + 1,
-        },
-      }),
-
-      prisma.booking.create({
-        data: {
-          organizationId: activeOrganization.id,
-          slotId: slot.id,
-          userId: user.id,
-          legalNoticeAccepted: legalNoticeAccepted,
-        },
-      }),
-    ])
+    promoted = result.promoted
+    waitlistPosition = result.waitlistPosition
   } catch (error) {
     return fromErrorToActionState(error)
   }
 
+  await sendWaitlistPromotedEmails(slotId, promoted)
+
   revalidatePath(mybookingsPath())
-  await setCookieByKey("toast", t("SUCCESS-Booking-data-created"))
+  await setCookieByKey(
+    "toast",
+    waitlistPosition > 0
+      ? t("SUCCESS-Waitlisted", { position: waitlistPosition })
+      : t("SUCCESS-Booking-data-created"),
+  )
   return redirect({ href: slotsPath(), locale: await getLocale() })
 }

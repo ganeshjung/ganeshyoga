@@ -6,6 +6,7 @@ import z from "zod"
 import { setCookieByKey } from "@/actions/cookies"
 import { ActionState, fromErrorToActionState, toActionState } from "@/components/form/utils/to-action-state"
 import { getBookingsOfSlot } from "@/features/booking/queries/get-bookings-of-slot"
+import { cancelSlotByStudio } from "@/features/booking/utils/slot-bookings"
 import { redirect } from "@/i18n/navigation"
 import { prisma } from "@/lib/prisma"
 import { updateSchedulePath } from "@/paths"
@@ -53,9 +54,10 @@ export const deleteAndCancelSlot = async (id: string, _actionState: ActionState,
     }
 
     let bookers: BookerAddressData[] = []
-    const { actualBookings } = await getBookingsOfSlot(slot.id, undefined)
+    const { actualBookings, waitlistedBookings } = await getBookingsOfSlot(slot.id, undefined)
 
-    bookers = actualBookings.map((booking) => {
+    // bookings and waitlist entries are cancelled and notified alike
+    bookers = [...actualBookings, ...waitlistedBookings].map((booking) => {
       if (booking.id && booking.user && booking.user.username && booking.user.email) {
         return { bookingId: booking.id, username: booking.user?.username, email: booking.user?.email }
       } else {
@@ -65,36 +67,8 @@ export const deleteAndCancelSlot = async (id: string, _actionState: ActionState,
 
     // console.log(`in deleteAndCancelSlot(2) bookers=${JSON.stringify(bookers)}`)
 
-    const now = new Date()
-
-    const { count } = await prisma.booking.updateMany({
-      where: {
-        slotId: slot.id,
-        status: "BOOKED",
-        slot: {
-          occurDate: {
-            gt: now,
-          },
-        },
-      },
-      data: {
-        status: "CANCELLED_BY_STUDIO",
-        cancelReason: data.cancelReason,
-        cancelledAt: now,
-      },
-    })
-
-    const newTotalBooked = slot.totalBooked ? slot.totalBooked - count : 0
-
-    await prisma.slot.update({
-      where: {
-        id: slot.id,
-      },
-      data: {
-        totalBooked: newTotalBooked,
-        status: "ARCHIVED",
-      },
-    })
+    // archived, bookings and waitlist entries cancelled, nobody gets a place
+    await cancelSlotByStudio(prisma, slot.id, data.cancelReason)
 
     if (messageToBookers) {
       await notifyBookers({

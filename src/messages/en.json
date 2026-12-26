@@ -38,7 +38,10 @@
   "BookingCreateForm": {
     "legal-notice-text": "I will not hold the yoga teachers or the yoga school liable in connection with the yoga classes at Ganeshyoga, that I attend.",
     "legal-notice-accepted": "Legal disclaimer",
-    "book": "Book"
+    "book": "Book",
+    "slot-full": "This class is fully booked.",
+    "waitlist-text": "You can join the waitlist. If a place becomes free, you move up automatically, are then booked and get an email.",
+    "book-waitlist": "Join the waitlist"
   },
   "BookingDateFilter": {
     "from-date": "Slot(s) from:",
@@ -54,7 +57,10 @@
     "hint": "Hint:",
     "cancel": "Cancel",
     "cancelled-on": "Cancelled on:",
-    "cancel-reason": "Cancel Reason"
+    "cancel-reason": "Cancel Reason",
+    "waitlisted": "Waitlist",
+    "waitlisted-position": "Waitlist (position {position})",
+    "promoted-on": "Moved up from the waitlist on:"
   },
   "BookingList": {
     "no-bookings-found": "No bookings found!"
@@ -123,8 +129,9 @@
     "ERROR-Not-authorized": "Not authorized",
     "ERROR-Slot-archived": "This slot is already archived.",
     "ERROR-User-is-already-booked": "You have already booked this slot.",
-    "ERROR-Slot-is-already-full": "This slot is already full.",
-    "SUCCESS-Booking-data-created": "Booking data created"
+    "SUCCESS-Booking-data-created": "Booking data created",
+    "ERROR-User-is-already-waitlisted": "You are already on the waitlist for this slot.",
+    "SUCCESS-Waitlisted": "You are on the waitlist (position {position}). If a place becomes free, you move up automatically and get an email."
   },
   "createDailySlots": {
     "SUCCESS-Slots-created": "Slots created",
@@ -306,7 +313,8 @@
   "fromBookedToCancelledState": {
     "ERROR-Not-authorized": "Not authorized",
     "ERROR-you-cannot-cancel-slot-in-the-past": "You cannot cancel a slot in the past.",
-    "SUCCESS-Booking-data-updated": "Booking data successfully updated."
+    "SUCCESS-Booking-data-updated": "Booking data successfully updated.",
+    "ERROR-booking-already-cancelled": "This booking is already cancelled."
   },
   "GenerateSlotsDailyPage": {
     "title": "Create a series of daily slots",
@@ -493,7 +501,10 @@
     "booked-on": "Booked on:",
     "cancel": "Cancel",
     "cancelled-on": "Cancelled on:",
-    "cancel-reason": "Cancel Reason"
+    "cancel-reason": "Cancel Reason",
+    "waitlisted": "Waitlist",
+    "waitlisted-position": "Waitlist (position {position})",
+    "promoted-on": "Moved up from the waitlist on:"
   },
   "MyBookingPage": {
     "title": "My Actual Bookings",
@@ -740,7 +751,8 @@
     "location": "Location",
     "message-to-bookers": "Inform bookers?",
     "message-to-bookers-text": "You can inform bookers about changes by email?",
-    "update": "Edit"
+    "update": "Edit",
+    "reservations": "Reservations"
   },
   "SlotUpsertForm": {
     "content": "Hint (optional)",
@@ -756,7 +768,8 @@
     "instructor": "Instructor",
     "location": "Location",
     "slot": "Slot",
-    "edit": "Edit"
+    "edit": "Edit",
+    "reservations": "Reservations"
   },
   "Slots": {
     "title": "Create Slot",
@@ -834,12 +847,22 @@
     "good-utilization": "good",
     "nearly-full": "nearly full",
     "full": "full",
-    "no-booking-info-available": "Info not available"
+    "no-booking-info-available": "Info not available",
+    "of-which-reserved": "({reservations} of them reserved)",
+    "waitlist": "waitlist {count}"
   },
   "EmailInvitationText": {
     "subject": "Invitation to {organization}",
     "text": "Hello Yogi, {inviter} invited you to join <b>{organization}</b>. Click the button below to accept the invitation.",
     "accept-invitation": "Accept invitation"
+  },
+  "EmailWaitlistPromotedText": {
+    "subject": "You moved up: {courseTitle}",
+    "greeting": "Hello {username}",
+    "a-place-became-free": "good news: a place became free in the following class. You moved up from the waitlist and are now <b>booked</b>.",
+    "if-you-cannot-come": "If you cannot come after all, please cancel your booking so that the place goes to the next person on the waitlist.",
+    "go-to-booking": "To the booking",
+    "we-look-forward": "We look forward to seeing you!"
   },
   "EmailContentsPage": {
     "title": "Emails",
@@ -865,7 +888,9 @@
     "slot-times-changed": "Slot rescheduled",
     "slot-times-changed-description": "to the bookers, when the start or end of a slot changes",
     "slot-cancelled": "Slot cancelled",
-    "slot-cancelled-description": "to the bookers, when the studio cancels a slot"
+    "slot-cancelled-description": "to the bookers, when the studio cancels a slot",
+    "waitlist-promoted": "Moved up from the waitlist",
+    "waitlist-promoted-description": "when a place becomes free and someone on the waitlist is booked automatically"
   },
   "EmailContentVariables": {
     "username": "Name",

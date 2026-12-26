@@ -1813,6 +1813,8 @@ export const SlotScalarFieldEnum = {
   lengthInMinutes: 'lengthInMinutes',
   totalCapacity: 'totalCapacity',
   totalBooked: 'totalBooked',
+  reservations: 'reservations',
+  totalWaitlisted: 'totalWaitlisted',
   content: 'content',
   courseId: 'courseId',
   userId: 'userId',
@@ -1831,6 +1833,7 @@ export const BookingScalarFieldEnum = {
   legalNoticeAccepted: 'legalNoticeAccepted',
   slotId: 'slotId',
   status: 'status',
+  promotedAt: 'promotedAt',
   cancelReason: 'cancelReason',
   cancelledAt: 'cancelledAt'
 } as const

@@ -9,7 +9,9 @@ import { getAuth } from "@/features/auth/actions/get-auth"
 import { redirect } from "@/i18n/navigation"
 import { prisma } from "@/lib/prisma"
 import { mybookingsPath } from "@/paths"
+import { sendWaitlistPromotedEmails } from "../emails/send-waitlist-promoted-emails"
 import { getBooking } from "../queries/get-booking"
+import { cancelBooking, PromotedBooking } from "../utils/slot-bookings"
 
 export const fromBookedToCancelledState = async (bookingId: string, _actionState: ActionState, formData: FormData) => {
   const t = await getTranslations("fromBookedToCancelledState")
@@ -24,6 +26,8 @@ export const fromBookedToCancelledState = async (bookingId: string, _actionState
     cancelReason: z.string().min(0).max(1024),
   })
 
+  let promoted: PromotedBooking[] = []
+  let slotId = ""
   try {
     const { cancelReason } = updateBookingSchema.parse({
       cancelReason: formData.get("cancelReason"),
@@ -44,35 +48,20 @@ export const fromBookedToCancelledState = async (bookingId: string, _actionState
       return toActionState("ERROR", t("ERROR-you-cannot-cancel-slot-in-the-past"))
     }
 
-    let totalBooked
-    if (slot.totalBooked) {
-      totalBooked = slot.totalBooked <= 1 ? 0 : slot.totalBooked - 1
+    slotId = slot.id
+    // With the slot locked: cancel, then a place that became free goes to the next on the waitlist.
+    // Cancelling a waitlist entry only removes it from the waitlist.
+    const result = await cancelBooking(prisma, { bookingId, slotId: slot.id, cancelReason })
+
+    if (!result) {
+      return toActionState("ERROR", t("ERROR-booking-already-cancelled"))
     }
-
-    await prisma.$transaction([
-      prisma.slot.update({
-        where: {
-          id: slot.id,
-        },
-        data: {
-          totalBooked: totalBooked,
-        },
-      }),
-
-      prisma.booking.update({
-        where: {
-          id: bookingId,
-        },
-        data: {
-          status: "CANCELLED",
-          cancelReason,
-          cancelledAt: new Date(),
-        },
-      }),
-    ])
+    promoted = result.promoted
   } catch (error) {
     return fromErrorToActionState(error)
   }
+
+  await sendWaitlistPromotedEmails(slotId, promoted)
 
   revalidatePath(mybookingsPath())
 

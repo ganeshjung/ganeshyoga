@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils"
 import { slotBookPath } from "@/paths"
 import { getBaseUrl } from "@/utils/url"
 import { SlotWithMetadata } from "../../types"
+import { occupiedPlaces } from "../../utils/slot-occupancy"
 import { SlotDeleteAndCancelButton } from "../slot-delete-and-cancel-button"
 import { SlotDeleteButton } from "../slot-delete-button"
 import { SlotEditButton } from "../slot-edit-button"
@@ -85,13 +86,17 @@ const SlotItem = ({
           <span className="font-semibold">{t("hint")}</span> {slot.content}
         </div>
       ) : null}
-      {/* the line "Auslastung" only once someone has booked and a capacity is set */}
-      {userBookingInfoFlag && slot.totalBooked && slot.totalCapacity ? (
+      {/* the line "Auslastung" only once a place is occupied (booking or reservation) and a capacity is set */}
+      {userBookingInfoFlag && occupiedPlaces(slot) > 0 && slot.totalCapacity ? (
         <div className="text-muted-foreground">
           <Separator />
           <div className="mt-2 flex">
             <span className="font-semibold">{`${t("utilization")}`}</span>&nbsp;
-            <UtilizationMeter totalBooked={slot.totalBooked} totalCapacity={slot.totalCapacity} />
+            <UtilizationMeter
+              totalBooked={slot.totalBooked}
+              totalCapacity={slot.totalCapacity}
+              reservations={slot.reservations}
+            />
           </div>
         </div>
       ) : null}
@@ -100,7 +105,13 @@ const SlotItem = ({
           <Separator />
           <div className="flex mt-2">
             <span className="font-semibold">{`${t("utilization")}`}</span>&nbsp;
-            <UtilizationMeter totalBooked={slot.totalBooked} totalCapacity={slot.totalCapacity} planerInfoFlag={true} />
+            <UtilizationMeter
+              totalBooked={slot.totalBooked}
+              totalCapacity={slot.totalCapacity}
+              reservations={slot.reservations}
+              totalWaitlisted={slot.totalWaitlisted}
+              planerInfoFlag={true}
+            />
           </div>
         </div>
       ) : null}

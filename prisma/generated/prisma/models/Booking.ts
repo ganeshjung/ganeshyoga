@@ -32,6 +32,7 @@ export type BookingMinAggregateOutputType = {
   legalNoticeAccepted: boolean | null
   slotId: string | null
   status: $Enums.BookingStatus | null
+  promotedAt: Date | null
   cancelReason: string | null
   cancelledAt: Date | null
 }
@@ -44,6 +45,7 @@ export type BookingMaxAggregateOutputType = {
   legalNoticeAccepted: boolean | null
   slotId: string | null
   status: $Enums.BookingStatus | null
+  promotedAt: Date | null
   cancelReason: string | null
   cancelledAt: Date | null
 }
@@ -56,6 +58,7 @@ export type BookingCountAggregateOutputType = {
   legalNoticeAccepted: number
   slotId: number
   status: number
+  promotedAt: number
   cancelReason: number
   cancelledAt: number
   _all: number
@@ -70,6 +73,7 @@ export type BookingMinAggregateInputType = {
   legalNoticeAccepted?: true
   slotId?: true
   status?: true
+  promotedAt?: true
   cancelReason?: true
   cancelledAt?: true
 }
@@ -82,6 +86,7 @@ export type BookingMaxAggregateInputType = {
   legalNoticeAccepted?: true
   slotId?: true
   status?: true
+  promotedAt?: true
   cancelReason?: true
   cancelledAt?: true
 }
@@ -94,6 +99,7 @@ export type BookingCountAggregateInputType = {
   legalNoticeAccepted?: true
   slotId?: true
   status?: true
+  promotedAt?: true
   cancelReason?: true
   cancelledAt?: true
   _all?: true
@@ -179,6 +185,7 @@ export type BookingGroupByOutputType = {
   legalNoticeAccepted: boolean
   slotId: string | null
   status: $Enums.BookingStatus
+  promotedAt: Date | null
   cancelReason: string | null
   cancelledAt: Date | null
   _count: BookingCountAggregateOutputType | null
@@ -212,6 +219,7 @@ export type BookingWhereInput = {
   legalNoticeAccepted?: Prisma.BoolFilter<"Booking"> | boolean
   slotId?: Prisma.StringNullableFilter<"Booking"> | string | null
   status?: Prisma.EnumBookingStatusFilter<"Booking"> | $Enums.BookingStatus
+  promotedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   cancelReason?: Prisma.StringNullableFilter<"Booking"> | string | null
   cancelledAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -227,6 +235,7 @@ export type BookingOrderByWithRelationInput = {
   legalNoticeAccepted?: Prisma.SortOrder
   slotId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  promotedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   cancelReason?: Prisma.SortOrderInput | Prisma.SortOrder
   cancelledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
@@ -245,6 +254,7 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   legalNoticeAccepted?: Prisma.BoolFilter<"Booking"> | boolean
   slotId?: Prisma.StringNullableFilter<"Booking"> | string | null
   status?: Prisma.EnumBookingStatusFilter<"Booking"> | $Enums.BookingStatus
+  promotedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   cancelReason?: Prisma.StringNullableFilter<"Booking"> | string | null
   cancelledAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -260,6 +270,7 @@ export type BookingOrderByWithAggregationInput = {
   legalNoticeAccepted?: Prisma.SortOrder
   slotId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  promotedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   cancelReason?: Prisma.SortOrderInput | Prisma.SortOrder
   cancelledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BookingCountOrderByAggregateInput
@@ -278,6 +289,7 @@ export type BookingScalarWhereWithAggregatesInput = {
   legalNoticeAccepted?: Prisma.BoolWithAggregatesFilter<"Booking"> | boolean
   slotId?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   status?: Prisma.EnumBookingStatusWithAggregatesFilter<"Booking"> | $Enums.BookingStatus
+  promotedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
   cancelReason?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   cancelledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Booking"> | Date | string | null
 }
@@ -287,6 +299,7 @@ export type BookingCreateInput = {
   createdAt?: Date | string
   legalNoticeAccepted?: boolean
   status?: $Enums.BookingStatus
+  promotedAt?: Date | string | null
   cancelReason?: string | null
   cancelledAt?: Date | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutBookingsInput
@@ -302,6 +315,7 @@ export type BookingUncheckedCreateInput = {
   legalNoticeAccepted?: boolean
   slotId?: string | null
   status?: $Enums.BookingStatus
+  promotedAt?: Date | string | null
   cancelReason?: string | null
   cancelledAt?: Date | string | null
 }
@@ -311,6 +325,7 @@ export type BookingUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   legalNoticeAccepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  promotedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutBookingsNestedInput
@@ -326,6 +341,7 @@ export type BookingUncheckedUpdateInput = {
   legalNoticeAccepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  promotedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -338,6 +354,7 @@ export type BookingCreateManyInput = {
   legalNoticeAccepted?: boolean
   slotId?: string | null
   status?: $Enums.BookingStatus
+  promotedAt?: Date | string | null
   cancelReason?: string | null
   cancelledAt?: Date | string | null
 }
@@ -347,6 +364,7 @@ export type BookingUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   legalNoticeAccepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  promotedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -359,6 +377,7 @@ export type BookingUncheckedUpdateManyInput = {
   legalNoticeAccepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  promotedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -381,6 +400,7 @@ export type BookingCountOrderByAggregateInput = {
   legalNoticeAccepted?: Prisma.SortOrder
   slotId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  promotedAt?: Prisma.SortOrder
   cancelReason?: Prisma.SortOrder
   cancelledAt?: Prisma.SortOrder
 }
@@ -393,6 +413,7 @@ export type BookingMaxOrderByAggregateInput = {
   legalNoticeAccepted?: Prisma.SortOrder
   slotId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  promotedAt?: Prisma.SortOrder
   cancelReason?: Prisma.SortOrder
   cancelledAt?: Prisma.SortOrder
 }
@@ -405,6 +426,7 @@ export type BookingMinOrderByAggregateInput = {
   legalNoticeAccepted?: Prisma.SortOrder
   slotId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  promotedAt?: Prisma.SortOrder
   cancelReason?: Prisma.SortOrder
   cancelledAt?: Prisma.SortOrder
 }
@@ -544,6 +566,7 @@ export type BookingCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   legalNoticeAccepted?: boolean
   status?: $Enums.BookingStatus
+  promotedAt?: Date | string | null
   cancelReason?: string | null
   cancelledAt?: Date | string | null
   user?: Prisma.UserCreateNestedOneWithoutBookingsInput
@@ -557,6 +580,7 @@ export type BookingUncheckedCreateWithoutOrganizationInput = {
   legalNoticeAccepted?: boolean
   slotId?: string | null
   status?: $Enums.BookingStatus
+  promotedAt?: Date | string | null
   cancelReason?: string | null
   cancelledAt?: Date | string | null
 }
@@ -598,6 +622,7 @@ export type BookingScalarWhereInput = {
   legalNoticeAccepted?: Prisma.BoolFilter<"Booking"> | boolean
   slotId?: Prisma.StringNullableFilter<"Booking"> | string | null
   status?: Prisma.EnumBookingStatusFilter<"Booking"> | $Enums.BookingStatus
+  promotedAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
   cancelReason?: Prisma.StringNullableFilter<"Booking"> | string | null
   cancelledAt?: Prisma.DateTimeNullableFilter<"Booking"> | Date | string | null
 }
@@ -607,6 +632,7 @@ export type BookingCreateWithoutUserInput = {
   createdAt?: Date | string
   legalNoticeAccepted?: boolean
   status?: $Enums.BookingStatus
+  promotedAt?: Date | string | null
   cancelReason?: string | null
   cancelledAt?: Date | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutBookingsInput
@@ -620,6 +646,7 @@ export type BookingUncheckedCreateWithoutUserInput = {
   legalNoticeAccepted?: boolean
   slotId?: string | null
   status?: $Enums.BookingStatus
+  promotedAt?: Date | string | null
   cancelReason?: string | null
   cancelledAt?: Date | string | null
 }
@@ -655,6 +682,7 @@ export type BookingCreateWithoutSlotInput = {
   createdAt?: Date | string
   legalNoticeAccepted?: boolean
   status?: $Enums.BookingStatus
+  promotedAt?: Date | string | null
   cancelReason?: string | null
   cancelledAt?: Date | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutBookingsInput
@@ -668,6 +696,7 @@ export type BookingUncheckedCreateWithoutSlotInput = {
   userId?: string | null
   legalNoticeAccepted?: boolean
   status?: $Enums.BookingStatus
+  promotedAt?: Date | string | null
   cancelReason?: string | null
   cancelledAt?: Date | string | null
 }
@@ -705,6 +734,7 @@ export type BookingCreateManyOrganizationInput = {
   legalNoticeAccepted?: boolean
   slotId?: string | null
   status?: $Enums.BookingStatus
+  promotedAt?: Date | string | null
   cancelReason?: string | null
   cancelledAt?: Date | string | null
 }
@@ -714,6 +744,7 @@ export type BookingUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   legalNoticeAccepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  promotedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneWithoutBookingsNestedInput
@@ -727,6 +758,7 @@ export type BookingUncheckedUpdateWithoutOrganizationInput = {
   legalNoticeAccepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  promotedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -738,6 +770,7 @@ export type BookingUncheckedUpdateManyWithoutOrganizationInput = {
   legalNoticeAccepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  promotedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -749,6 +782,7 @@ export type BookingCreateManyUserInput = {
   legalNoticeAccepted?: boolean
   slotId?: string | null
   status?: $Enums.BookingStatus
+  promotedAt?: Date | string | null
   cancelReason?: string | null
   cancelledAt?: Date | string | null
 }
@@ -758,6 +792,7 @@ export type BookingUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   legalNoticeAccepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  promotedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutBookingsNestedInput
@@ -771,6 +806,7 @@ export type BookingUncheckedUpdateWithoutUserInput = {
   legalNoticeAccepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  promotedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -782,6 +818,7 @@ export type BookingUncheckedUpdateManyWithoutUserInput = {
   legalNoticeAccepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   slotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  promotedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -793,6 +830,7 @@ export type BookingCreateManySlotInput = {
   userId?: string | null
   legalNoticeAccepted?: boolean
   status?: $Enums.BookingStatus
+  promotedAt?: Date | string | null
   cancelReason?: string | null
   cancelledAt?: Date | string | null
 }
@@ -802,6 +840,7 @@ export type BookingUpdateWithoutSlotInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   legalNoticeAccepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  promotedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutBookingsNestedInput
@@ -815,6 +854,7 @@ export type BookingUncheckedUpdateWithoutSlotInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   legalNoticeAccepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  promotedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -826,6 +866,7 @@ export type BookingUncheckedUpdateManyWithoutSlotInput = {
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   legalNoticeAccepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  promotedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -840,6 +881,7 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   legalNoticeAccepted?: boolean
   slotId?: boolean
   status?: boolean
+  promotedAt?: boolean
   cancelReason?: boolean
   cancelledAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -855,6 +897,7 @@ export type BookingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   legalNoticeAccepted?: boolean
   slotId?: boolean
   status?: boolean
+  promotedAt?: boolean
   cancelReason?: boolean
   cancelledAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -870,6 +913,7 @@ export type BookingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   legalNoticeAccepted?: boolean
   slotId?: boolean
   status?: boolean
+  promotedAt?: boolean
   cancelReason?: boolean
   cancelledAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -885,11 +929,12 @@ export type BookingSelectScalar = {
   legalNoticeAccepted?: boolean
   slotId?: boolean
   status?: boolean
+  promotedAt?: boolean
   cancelReason?: boolean
   cancelledAt?: boolean
 }
 
-export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "organizationId" | "userId" | "legalNoticeAccepted" | "slotId" | "status" | "cancelReason" | "cancelledAt", ExtArgs["result"]["booking"]>
+export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "organizationId" | "userId" | "legalNoticeAccepted" | "slotId" | "status" | "promotedAt" | "cancelReason" | "cancelledAt", ExtArgs["result"]["booking"]>
 export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   user?: boolean | Prisma.Booking$userArgs<ExtArgs>
@@ -921,6 +966,7 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     legalNoticeAccepted: boolean
     slotId: string | null
     status: $Enums.BookingStatus
+    promotedAt: Date | null
     cancelReason: string | null
     cancelledAt: Date | null
   }, ExtArgs["result"]["booking"]>
@@ -1356,6 +1402,7 @@ export interface BookingFieldRefs {
   readonly legalNoticeAccepted: Prisma.FieldRef<"Booking", 'Boolean'>
   readonly slotId: Prisma.FieldRef<"Booking", 'String'>
   readonly status: Prisma.FieldRef<"Booking", 'BookingStatus'>
+  readonly promotedAt: Prisma.FieldRef<"Booking", 'DateTime'>
   readonly cancelReason: Prisma.FieldRef<"Booking", 'String'>
   readonly cancelledAt: Prisma.FieldRef<"Booking", 'DateTime'>
 }

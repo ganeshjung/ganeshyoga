@@ -47,6 +47,7 @@ export type SlotStatus = (typeof SlotStatus)[keyof typeof SlotStatus]
 
 export const BookingStatus = {
   BOOKED: 'BOOKED',
+  WAITLISTED: 'WAITLISTED',
   CANCELLED: 'CANCELLED',
   CANCELLED_BY_STUDIO: 'CANCELLED_BY_STUDIO'
 } as const

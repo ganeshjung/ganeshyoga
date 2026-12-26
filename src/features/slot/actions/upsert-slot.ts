@@ -6,6 +6,8 @@ import { z } from "zod"
 import { setCookieByKey } from "@/actions/cookies"
 import { ActionState, fromErrorToActionState, toActionState } from "@/components/form/utils/to-action-state"
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
+import { sendWaitlistPromotedEmails } from "@/features/booking/emails/send-waitlist-promoted-emails"
+import { PromotedBooking, updateSlotAndPromote } from "@/features/booking/utils/slot-bookings"
 import { getInstructor } from "@/features/instructor/queries/get-instructor"
 import { getLocation } from "@/features/location/queries/get-location"
 import { getActiveOrganization } from "@/features/organization/queries/get-active-organization"
@@ -36,11 +38,14 @@ export const upsertSlot = async (
     endTime: z.string(),
     lengthInMinutes: z.coerce.number().positive({ message: t("MESSAGE-minimal-duration-more-than-zero") }),
     totalCapacity: z.coerce.number().positive(),
+    // places booked outside the booking system
+    reservations: z.coerce.number().int().min(0).max(200),
     instructor: z.string(),
     location: z.string(),
   })
 
   let slot
+  let promoted: PromotedBooking[] = []
   try {
     if (id) {
       slot = await prisma.slot.findUnique({
@@ -62,6 +67,7 @@ export const upsertSlot = async (
       endTime: formData.get("endTime"),
       lengthInMinutes: formData.get("lengthInMinutes"),
       totalCapacity: formData.get("totalCapacity"),
+      reservations: formData.get("reservations") ?? 0,
       instructor: formData.get("instructor"),
       location: formData.get("location"),
     })
@@ -98,28 +104,33 @@ export const upsertSlot = async (
       endDate: new Date(endDate),
       lengthInMinutes: data.lengthInMinutes,
       totalCapacity: data.totalCapacity,
+      reservations: data.reservations,
       instructorId,
       locationId,
       userId: user.id,
       courseId,
     }
 
-    slot = await prisma.slot.upsert({
-      where: {
-        id: id || "",
-      },
-      update: dbData,
-      create: dbData,
-      include: {
-        user: true,
-      },
-    })
+    if (id) {
+      // with the slot locked: more capacity or fewer reservations give places to the waitlist
+      const result = await updateSlotAndPromote(prisma, id, dbData)
+      slot = result.slot
+      promoted = result.promoted
+    } else {
+      slot = await prisma.slot.create({
+        data: dbData,
+        include: {
+          user: true,
+        },
+      })
+    }
   } catch (error) {
     return fromErrorToActionState(error, formData)
   }
   revalidatePath(slotsGenerateDailyPath(courseId))
 
   if (id) {
+    await sendWaitlistPromotedEmails(id, promoted)
     revalidatePath(slotsGenerateWeeklyPath(courseId))
     await setCookieByKey("toast", t("MESSAGE-Slot-updated"))
     return redirect({ href: slotsGenerateWeeklyPath(courseId), locale: await getLocale() })

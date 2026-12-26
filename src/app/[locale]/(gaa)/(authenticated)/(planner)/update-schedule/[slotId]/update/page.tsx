@@ -40,7 +40,7 @@ const SlotUpdatePage = async ({ params }: SlotUpdatePageProps) => {
   const instructors: InstructorDTO[] = await getInstructors(activeOrganization.id)
   const locations: LocationDTO[] = await getLocations(activeOrganization.id)
 
-  const { actualBookings: actualBookings } = await getBookingsOfSlot(slotId, null)
+  const { actualBookings, waitlistedBookings } = await getBookingsOfSlot(slotId, null)
 
   return (
     <div className="flex-1 flex flex-col gap-y-8">
@@ -73,6 +73,12 @@ const SlotUpdatePage = async ({ params }: SlotUpdatePageProps) => {
               ) : null
             })
           )}
+          {/* the waitlist, in the order in which places are given */}
+          {waitlistedBookings.map((booking, index) => (
+            <div className="mt-4" key={booking.id}>
+              <BookingItem booking={{ ...booking, waitlistPosition: index + 1 }} />
+            </div>
+          ))}
         </div>
       </div>
     </div>

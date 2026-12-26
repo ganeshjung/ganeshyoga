@@ -10,7 +10,7 @@ export const getBookingsOfSlot = async (slotId: string | null | undefined, userI
   // ii) only userId is allowed to get her bookings
   // iii) only planner is allowed to see all bookings (userId === null) of his organization
   if (!user || (userId && userId !== user.id) || (!userId && !hasPlannerRole(user.id))) {
-    return { allBookings: [], actualBookings: [] }
+    return { allBookings: [], actualBookings: [], waitlistedBookings: [] }
   }
 
   const activeOrganization = await getActiveOrganization()
@@ -68,5 +68,12 @@ export const getBookingsOfSlot = async (slotId: string | null | undefined, userI
       ? true
       : false,
   )
-  return { allBookings: bookings, actualBookings: actualBookings }
+  // waitlist of future slots, first come first served
+  const waitlistedBookings = bookings
+    .filter(
+      (booking) =>
+        booking.status === "WAITLISTED" && !!booking.slot && !!booking.slot.occurDate && booking.slot.occurDate > now,
+    )
+    .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
+  return { allBookings: bookings, actualBookings: actualBookings, waitlistedBookings }
 }

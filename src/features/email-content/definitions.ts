@@ -17,6 +17,7 @@ export const EMAIL_TYPES = [
   "slot-updated",
   "slot-times-changed",
   "slot-cancelled",
+  "waitlist-promoted",
 ] as const
 export type EmailType = (typeof EMAIL_TYPES)[number]
 
@@ -105,6 +106,21 @@ export const EMAIL_DEFINITIONS: Record<EmailType, EmailDefinition> = {
       courseTitle: "Hatha Yoga",
       slotDate: "Donnerstag, 5. August 2027, 10:00",
       cancelReason: "Die Lehrerin ist krank.",
+      myBookingsLink: sampleLink,
+    },
+  },
+  // a place became free and the participant moved up from the waitlist
+  "waitlist-promoted": {
+    variables: ["username", "organization", "courseTitle", "slotDate"],
+    links: ["bookingLink", "myBookingsLink"],
+    requiredVariables: [],
+    requiredLinks: [],
+    sampleValues: {
+      username: "Helmut",
+      organization: "Ganeshyoga",
+      courseTitle: "Hatha Yoga",
+      slotDate: "Donnerstag, 5. August 2027, 10:00",
+      bookingLink: sampleLink,
       myBookingsLink: sampleLink,
     },
   },

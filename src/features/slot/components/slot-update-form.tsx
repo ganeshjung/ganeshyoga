@@ -144,6 +144,7 @@ const SlotUpdateForm = ({ slot, instructors, locations, onUpdateSlot }: SlotUpda
     }
   }
 
+  const [reservations, setReservations] = useState<number | undefined>(slot?.reservations ?? 0)
   const [totalCapacity, setTotalCapacity] = useState<number | undefined>(
     slot ? (slot.totalCapacity ? slot.totalCapacity : SLOT_TOTAL_CAPACITY_DEFAULT) : SLOT_TOTAL_CAPACITY_DEFAULT,
   )
@@ -257,6 +258,24 @@ const SlotUpdateForm = ({ slot, instructors, locations, onUpdateSlot }: SlotUpda
               onValueChange={setTotalCapacity}
             />
             <FieldError actionState={actionState} name="totalCapacity" />
+          </div>
+          <div className="col-span-1">
+            {/* reservations: places booked outside the booking system */}
+            <div>
+              <Label htmlFor="reservations">{t("reservations")}</Label>
+            </div>
+            <QuantityStepper
+              className="rounded-md w-23"
+              size="sm"
+              id="reservations"
+              name="reservations"
+              min={0}
+              max={200}
+              step={1}
+              value={reservations}
+              onValueChange={setReservations}
+            />
+            <FieldError actionState={actionState} name="reservations" />
           </div>
         </div>
       </div>

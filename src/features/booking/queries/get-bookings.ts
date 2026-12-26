@@ -60,8 +60,10 @@ export const getBookings = async (
       },
     },
   }
-  const where = searchParams.showCancelled ? baseWhere : { ...baseWhere, status: BookingStatus.BOOKED }
-  const cancelledWhere = { ...baseWhere, status: { not: BookingStatus.BOOKED } }
+  // booked and waitlisted bookings are active, the others cancelled
+  const activeStatuses = [BookingStatus.BOOKED, BookingStatus.WAITLISTED]
+  const where = searchParams.showCancelled ? baseWhere : { ...baseWhere, status: { in: activeStatuses } }
+  const cancelledWhere = { ...baseWhere, status: { notIn: activeStatuses } }
 
   const skip = searchParams.page * searchParams.size
   const take = searchParams.size
@@ -108,8 +110,25 @@ export const getBookings = async (
     }),
   ])
 
+  // position on the waitlist: waitlisted bookings of the same slot created earlier, plus one
+  const list = await Promise.all(
+    bookings.map(async (booking) => ({
+      ...booking,
+      waitlistPosition:
+        booking.status === BookingStatus.WAITLISTED && booking.slotId
+          ? (await prisma.booking.count({
+              where: {
+                slotId: booking.slotId,
+                status: BookingStatus.WAITLISTED,
+                createdAt: { lt: booking.createdAt },
+              },
+            })) + 1
+          : undefined,
+    })),
+  )
+
   return {
-    list: bookings,
+    list,
     metadata: {
       count,
       hasNextPage: count > skip + take,

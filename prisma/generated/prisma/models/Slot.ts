@@ -30,12 +30,16 @@ export type SlotAvgAggregateOutputType = {
   lengthInMinutes: number | null
   totalCapacity: number | null
   totalBooked: number | null
+  reservations: number | null
+  totalWaitlisted: number | null
 }
 
 export type SlotSumAggregateOutputType = {
   lengthInMinutes: number | null
   totalCapacity: number | null
   totalBooked: number | null
+  reservations: number | null
+  totalWaitlisted: number | null
 }
 
 export type SlotMinAggregateOutputType = {
@@ -47,6 +51,8 @@ export type SlotMinAggregateOutputType = {
   lengthInMinutes: number | null
   totalCapacity: number | null
   totalBooked: number | null
+  reservations: number | null
+  totalWaitlisted: number | null
   content: string | null
   courseId: string | null
   userId: string | null
@@ -63,6 +69,8 @@ export type SlotMaxAggregateOutputType = {
   lengthInMinutes: number | null
   totalCapacity: number | null
   totalBooked: number | null
+  reservations: number | null
+  totalWaitlisted: number | null
   content: string | null
   courseId: string | null
   userId: string | null
@@ -79,6 +87,8 @@ export type SlotCountAggregateOutputType = {
   lengthInMinutes: number
   totalCapacity: number
   totalBooked: number
+  reservations: number
+  totalWaitlisted: number
   content: number
   courseId: number
   userId: number
@@ -92,12 +102,16 @@ export type SlotAvgAggregateInputType = {
   lengthInMinutes?: true
   totalCapacity?: true
   totalBooked?: true
+  reservations?: true
+  totalWaitlisted?: true
 }
 
 export type SlotSumAggregateInputType = {
   lengthInMinutes?: true
   totalCapacity?: true
   totalBooked?: true
+  reservations?: true
+  totalWaitlisted?: true
 }
 
 export type SlotMinAggregateInputType = {
@@ -109,6 +123,8 @@ export type SlotMinAggregateInputType = {
   lengthInMinutes?: true
   totalCapacity?: true
   totalBooked?: true
+  reservations?: true
+  totalWaitlisted?: true
   content?: true
   courseId?: true
   userId?: true
@@ -125,6 +141,8 @@ export type SlotMaxAggregateInputType = {
   lengthInMinutes?: true
   totalCapacity?: true
   totalBooked?: true
+  reservations?: true
+  totalWaitlisted?: true
   content?: true
   courseId?: true
   userId?: true
@@ -141,6 +159,8 @@ export type SlotCountAggregateInputType = {
   lengthInMinutes?: true
   totalCapacity?: true
   totalBooked?: true
+  reservations?: true
+  totalWaitlisted?: true
   content?: true
   courseId?: true
   userId?: true
@@ -244,6 +264,8 @@ export type SlotGroupByOutputType = {
   lengthInMinutes: number | null
   totalCapacity: number | null
   totalBooked: number | null
+  reservations: number
+  totalWaitlisted: number
   content: string
   courseId: string
   userId: string | null
@@ -283,6 +305,8 @@ export type SlotWhereInput = {
   lengthInMinutes?: Prisma.IntNullableFilter<"Slot"> | number | null
   totalCapacity?: Prisma.IntNullableFilter<"Slot"> | number | null
   totalBooked?: Prisma.IntNullableFilter<"Slot"> | number | null
+  reservations?: Prisma.IntFilter<"Slot"> | number
+  totalWaitlisted?: Prisma.IntFilter<"Slot"> | number
   content?: Prisma.StringFilter<"Slot"> | string
   courseId?: Prisma.StringFilter<"Slot"> | string
   userId?: Prisma.StringNullableFilter<"Slot"> | string | null
@@ -304,6 +328,8 @@ export type SlotOrderByWithRelationInput = {
   lengthInMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   totalCapacity?: Prisma.SortOrderInput | Prisma.SortOrder
   totalBooked?: Prisma.SortOrderInput | Prisma.SortOrder
+  reservations?: Prisma.SortOrder
+  totalWaitlisted?: Prisma.SortOrder
   content?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -328,6 +354,8 @@ export type SlotWhereUniqueInput = Prisma.AtLeast<{
   lengthInMinutes?: Prisma.IntNullableFilter<"Slot"> | number | null
   totalCapacity?: Prisma.IntNullableFilter<"Slot"> | number | null
   totalBooked?: Prisma.IntNullableFilter<"Slot"> | number | null
+  reservations?: Prisma.IntFilter<"Slot"> | number
+  totalWaitlisted?: Prisma.IntFilter<"Slot"> | number
   content?: Prisma.StringFilter<"Slot"> | string
   courseId?: Prisma.StringFilter<"Slot"> | string
   userId?: Prisma.StringNullableFilter<"Slot"> | string | null
@@ -349,6 +377,8 @@ export type SlotOrderByWithAggregationInput = {
   lengthInMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   totalCapacity?: Prisma.SortOrderInput | Prisma.SortOrder
   totalBooked?: Prisma.SortOrderInput | Prisma.SortOrder
+  reservations?: Prisma.SortOrder
+  totalWaitlisted?: Prisma.SortOrder
   content?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -373,6 +403,8 @@ export type SlotScalarWhereWithAggregatesInput = {
   lengthInMinutes?: Prisma.IntNullableWithAggregatesFilter<"Slot"> | number | null
   totalCapacity?: Prisma.IntNullableWithAggregatesFilter<"Slot"> | number | null
   totalBooked?: Prisma.IntNullableWithAggregatesFilter<"Slot"> | number | null
+  reservations?: Prisma.IntWithAggregatesFilter<"Slot"> | number
+  totalWaitlisted?: Prisma.IntWithAggregatesFilter<"Slot"> | number
   content?: Prisma.StringWithAggregatesFilter<"Slot"> | string
   courseId?: Prisma.StringWithAggregatesFilter<"Slot"> | string
   userId?: Prisma.StringNullableWithAggregatesFilter<"Slot"> | string | null
@@ -389,6 +421,8 @@ export type SlotCreateInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   course: Prisma.CourseCreateNestedOneWithoutSlotsInput
   user?: Prisma.UserCreateNestedOneWithoutSlotsInput
@@ -406,6 +440,8 @@ export type SlotUncheckedCreateInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   courseId: string
   userId?: string | null
@@ -423,6 +459,8 @@ export type SlotUpdateInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.CourseUpdateOneRequiredWithoutSlotsNestedInput
   user?: Prisma.UserUpdateOneWithoutSlotsNestedInput
@@ -440,6 +478,8 @@ export type SlotUncheckedUpdateInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -457,6 +497,8 @@ export type SlotCreateManyInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   courseId: string
   userId?: string | null
@@ -473,6 +515,8 @@ export type SlotUpdateManyMutationInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -485,6 +529,8 @@ export type SlotUncheckedUpdateManyInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -511,6 +557,8 @@ export type SlotCountOrderByAggregateInput = {
   lengthInMinutes?: Prisma.SortOrder
   totalCapacity?: Prisma.SortOrder
   totalBooked?: Prisma.SortOrder
+  reservations?: Prisma.SortOrder
+  totalWaitlisted?: Prisma.SortOrder
   content?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -522,6 +570,8 @@ export type SlotAvgOrderByAggregateInput = {
   lengthInMinutes?: Prisma.SortOrder
   totalCapacity?: Prisma.SortOrder
   totalBooked?: Prisma.SortOrder
+  reservations?: Prisma.SortOrder
+  totalWaitlisted?: Prisma.SortOrder
 }
 
 export type SlotMaxOrderByAggregateInput = {
@@ -533,6 +583,8 @@ export type SlotMaxOrderByAggregateInput = {
   lengthInMinutes?: Prisma.SortOrder
   totalCapacity?: Prisma.SortOrder
   totalBooked?: Prisma.SortOrder
+  reservations?: Prisma.SortOrder
+  totalWaitlisted?: Prisma.SortOrder
   content?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -549,6 +601,8 @@ export type SlotMinOrderByAggregateInput = {
   lengthInMinutes?: Prisma.SortOrder
   totalCapacity?: Prisma.SortOrder
   totalBooked?: Prisma.SortOrder
+  reservations?: Prisma.SortOrder
+  totalWaitlisted?: Prisma.SortOrder
   content?: Prisma.SortOrder
   courseId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -560,6 +614,8 @@ export type SlotSumOrderByAggregateInput = {
   lengthInMinutes?: Prisma.SortOrder
   totalCapacity?: Prisma.SortOrder
   totalBooked?: Prisma.SortOrder
+  reservations?: Prisma.SortOrder
+  totalWaitlisted?: Prisma.SortOrder
 }
 
 export type SlotNullableScalarRelationFilter = {
@@ -747,6 +803,14 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type SlotCreateNestedOneWithoutBookingsInput = {
   create?: Prisma.XOR<Prisma.SlotCreateWithoutBookingsInput, Prisma.SlotUncheckedCreateWithoutBookingsInput>
   connectOrCreate?: Prisma.SlotCreateOrConnectWithoutBookingsInput
@@ -772,6 +836,8 @@ export type SlotCreateWithoutInstructorInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   course: Prisma.CourseCreateNestedOneWithoutSlotsInput
   user?: Prisma.UserCreateNestedOneWithoutSlotsInput
@@ -788,6 +854,8 @@ export type SlotUncheckedCreateWithoutInstructorInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   courseId: string
   userId?: string | null
@@ -833,6 +901,8 @@ export type SlotScalarWhereInput = {
   lengthInMinutes?: Prisma.IntNullableFilter<"Slot"> | number | null
   totalCapacity?: Prisma.IntNullableFilter<"Slot"> | number | null
   totalBooked?: Prisma.IntNullableFilter<"Slot"> | number | null
+  reservations?: Prisma.IntFilter<"Slot"> | number
+  totalWaitlisted?: Prisma.IntFilter<"Slot"> | number
   content?: Prisma.StringFilter<"Slot"> | string
   courseId?: Prisma.StringFilter<"Slot"> | string
   userId?: Prisma.StringNullableFilter<"Slot"> | string | null
@@ -849,6 +919,8 @@ export type SlotCreateWithoutLocationInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   course: Prisma.CourseCreateNestedOneWithoutSlotsInput
   user?: Prisma.UserCreateNestedOneWithoutSlotsInput
@@ -865,6 +937,8 @@ export type SlotUncheckedCreateWithoutLocationInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   courseId: string
   userId?: string | null
@@ -907,6 +981,8 @@ export type SlotCreateWithoutUserInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   course: Prisma.CourseCreateNestedOneWithoutSlotsInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutSlotsInput
@@ -923,6 +999,8 @@ export type SlotUncheckedCreateWithoutUserInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   courseId: string
   instructorId?: string | null
@@ -965,6 +1043,8 @@ export type SlotCreateWithoutCourseInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   user?: Prisma.UserCreateNestedOneWithoutSlotsInput
   instructor?: Prisma.InstructorCreateNestedOneWithoutSlotsInput
@@ -981,6 +1061,8 @@ export type SlotUncheckedCreateWithoutCourseInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   userId?: string | null
   instructorId?: string | null
@@ -1023,6 +1105,8 @@ export type SlotCreateWithoutBookingsInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   course: Prisma.CourseCreateNestedOneWithoutSlotsInput
   user?: Prisma.UserCreateNestedOneWithoutSlotsInput
@@ -1039,6 +1123,8 @@ export type SlotUncheckedCreateWithoutBookingsInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   courseId: string
   userId?: string | null
@@ -1071,6 +1157,8 @@ export type SlotUpdateWithoutBookingsInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.CourseUpdateOneRequiredWithoutSlotsNestedInput
   user?: Prisma.UserUpdateOneWithoutSlotsNestedInput
@@ -1087,6 +1175,8 @@ export type SlotUncheckedUpdateWithoutBookingsInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1103,6 +1193,8 @@ export type SlotCreateManyInstructorInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   courseId: string
   userId?: string | null
@@ -1118,6 +1210,8 @@ export type SlotUpdateWithoutInstructorInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.CourseUpdateOneRequiredWithoutSlotsNestedInput
   user?: Prisma.UserUpdateOneWithoutSlotsNestedInput
@@ -1134,6 +1228,8 @@ export type SlotUncheckedUpdateWithoutInstructorInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1150,6 +1246,8 @@ export type SlotUncheckedUpdateManyWithoutInstructorInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1165,6 +1263,8 @@ export type SlotCreateManyLocationInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   courseId: string
   userId?: string | null
@@ -1180,6 +1280,8 @@ export type SlotUpdateWithoutLocationInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.CourseUpdateOneRequiredWithoutSlotsNestedInput
   user?: Prisma.UserUpdateOneWithoutSlotsNestedInput
@@ -1196,6 +1298,8 @@ export type SlotUncheckedUpdateWithoutLocationInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1212,6 +1316,8 @@ export type SlotUncheckedUpdateManyWithoutLocationInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1227,6 +1333,8 @@ export type SlotCreateManyUserInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   courseId: string
   instructorId?: string | null
@@ -1242,6 +1350,8 @@ export type SlotUpdateWithoutUserInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.CourseUpdateOneRequiredWithoutSlotsNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutSlotsNestedInput
@@ -1258,6 +1368,8 @@ export type SlotUncheckedUpdateWithoutUserInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.StringFieldUpdateOperationsInput | string
   instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1274,6 +1386,8 @@ export type SlotUncheckedUpdateManyWithoutUserInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   courseId?: Prisma.StringFieldUpdateOperationsInput | string
   instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1289,6 +1403,8 @@ export type SlotCreateManyCourseInput = {
   lengthInMinutes?: number | null
   totalCapacity?: number | null
   totalBooked?: number | null
+  reservations?: number
+  totalWaitlisted?: number
   content: string
   userId?: string | null
   instructorId?: string | null
@@ -1304,6 +1420,8 @@ export type SlotUpdateWithoutCourseInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   user?: Prisma.UserUpdateOneWithoutSlotsNestedInput
   instructor?: Prisma.InstructorUpdateOneWithoutSlotsNestedInput
@@ -1320,6 +1438,8 @@ export type SlotUncheckedUpdateWithoutCourseInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1336,6 +1456,8 @@ export type SlotUncheckedUpdateManyWithoutCourseInput = {
   lengthInMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalCapacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   totalBooked?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reservations?: Prisma.IntFieldUpdateOperationsInput | number
+  totalWaitlisted?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   instructorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1382,6 +1504,8 @@ export type SlotSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   lengthInMinutes?: boolean
   totalCapacity?: boolean
   totalBooked?: boolean
+  reservations?: boolean
+  totalWaitlisted?: boolean
   content?: boolean
   courseId?: boolean
   userId?: boolean
@@ -1404,6 +1528,8 @@ export type SlotSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   lengthInMinutes?: boolean
   totalCapacity?: boolean
   totalBooked?: boolean
+  reservations?: boolean
+  totalWaitlisted?: boolean
   content?: boolean
   courseId?: boolean
   userId?: boolean
@@ -1424,6 +1550,8 @@ export type SlotSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   lengthInMinutes?: boolean
   totalCapacity?: boolean
   totalBooked?: boolean
+  reservations?: boolean
+  totalWaitlisted?: boolean
   content?: boolean
   courseId?: boolean
   userId?: boolean
@@ -1444,6 +1572,8 @@ export type SlotSelectScalar = {
   lengthInMinutes?: boolean
   totalCapacity?: boolean
   totalBooked?: boolean
+  reservations?: boolean
+  totalWaitlisted?: boolean
   content?: boolean
   courseId?: boolean
   userId?: boolean
@@ -1451,7 +1581,7 @@ export type SlotSelectScalar = {
   locationId?: boolean
 }
 
-export type SlotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "status" | "occurDate" | "endDate" | "lengthInMinutes" | "totalCapacity" | "totalBooked" | "content" | "courseId" | "userId" | "instructorId" | "locationId", ExtArgs["result"]["slot"]>
+export type SlotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "status" | "occurDate" | "endDate" | "lengthInMinutes" | "totalCapacity" | "totalBooked" | "reservations" | "totalWaitlisted" | "content" | "courseId" | "userId" | "instructorId" | "locationId", ExtArgs["result"]["slot"]>
 export type SlotInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   course?: boolean | Prisma.CourseDefaultArgs<ExtArgs>
   user?: boolean | Prisma.Slot$userArgs<ExtArgs>
@@ -1491,6 +1621,8 @@ export type $SlotPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     lengthInMinutes: number | null
     totalCapacity: number | null
     totalBooked: number | null
+    reservations: number
+    totalWaitlisted: number
     content: string
     courseId: string
     userId: string | null
@@ -1932,6 +2064,8 @@ export interface SlotFieldRefs {
   readonly lengthInMinutes: Prisma.FieldRef<"Slot", 'Int'>
   readonly totalCapacity: Prisma.FieldRef<"Slot", 'Int'>
   readonly totalBooked: Prisma.FieldRef<"Slot", 'Int'>
+  readonly reservations: Prisma.FieldRef<"Slot", 'Int'>
+  readonly totalWaitlisted: Prisma.FieldRef<"Slot", 'Int'>
   readonly content: Prisma.FieldRef<"Slot", 'String'>
   readonly courseId: Prisma.FieldRef<"Slot", 'String'>
   readonly userId: Prisma.FieldRef<"Slot", 'String'>

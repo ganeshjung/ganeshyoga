@@ -209,7 +209,12 @@ model Slot {
   endDate   DateTime?
   lengthInMinutes Int?
   totalCapacity Int?
+  // number of bookings with status BOOKED, recounted by recountSlotAndPromote
   totalBooked   Int?
+  // places booked outside the booking system, entered by a planner; they count as occupied
+  reservations  Int     @default(0)
+  // number of bookings with status WAITLISTED, recounted by recountSlotAndPromote
+  totalWaitlisted Int   @default(0)
   content   String   @db.VarChar(1024)
   courseId  String
   course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
@@ -237,6 +242,8 @@ model Booking {
   slotId          String?
   slot            Slot?  @relation(fields: [slotId], references: [id], onDelete: SetNull)
   status          BookingStatus @default(BOOKED)
+  // set when a WAITLISTED booking got a free place and became BOOKED
+  promotedAt      DateTime?
   cancelReason   String?   @db.VarChar(1024)
   cancelledAt     DateTime?
 }
@@ -253,6 +260,7 @@ enum SlotStatus {
 
 enum BookingStatus {
   BOOKED
+  WAITLISTED
   CANCELLED
   CANCELLED_BY_STUDIO
 }

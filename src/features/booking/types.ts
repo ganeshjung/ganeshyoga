@@ -22,4 +22,7 @@ export type BookingWithMetadata = Prisma.BookingGetPayload<{
       }
     }
   }
-}>
+}> & {
+  // position on the waitlist (1 = next), only for WAITLISTED bookings in lists that compute it
+  waitlistPosition?: number
+}

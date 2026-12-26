@@ -7,14 +7,17 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { SlotItem } from "@/features/slot/components/slots/slot-item"
 import { getLocaleObjByLocaleStr } from "@/lib/date-fns"
 import { BookingWithMetadata } from "../types"
+import { BookingCancelByPlannerButton } from "./booking-cancel-by-planner-button"
 import { BOOKING_ICONS } from "./constants"
 
 type BookingItemProps = {
   booking: BookingWithMetadata
   showSlotCardFlag?: boolean
+  // planner view: button to cancel for a participant who cancelled in person
+  plannerCancelFlag?: boolean
 }
 
-const BookingItem = ({ booking, showSlotCardFlag = false }: BookingItemProps) => {
+const BookingItem = ({ booking, showSlotCardFlag = false, plannerCancelFlag = false }: BookingItemProps) => {
   const t = useTranslations("BookingItem")
   const localeStr = useLocale()
   const locale = getLocaleObjByLocaleStr(localeStr)
@@ -81,7 +84,9 @@ const BookingItem = ({ booking, showSlotCardFlag = false }: BookingItemProps) =>
                 {booking.cancelReason}
               </div>
             ) : null}
-            {/* {booking.status === "BOOKED" ? cancelButtonLarge : null} */}
+            {plannerCancelFlag && (booking.status === "BOOKED" || booking.status === "WAITLISTED") ? (
+              <BookingCancelByPlannerButton bookingId={booking.id} username={booking.user?.username} />
+            ) : null}
           </CardContent>
         </Card>
       </div>

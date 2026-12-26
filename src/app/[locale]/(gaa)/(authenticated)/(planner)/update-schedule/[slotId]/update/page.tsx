@@ -68,7 +68,7 @@ const SlotUpdatePage = async ({ params }: SlotUpdatePageProps) => {
             actualBookings.map((booking) => {
               return booking.status === "BOOKED" ? (
                 <div className="mt-4" key={booking.id}>
-                  {<BookingItem booking={booking} />}
+                  {<BookingItem booking={booking} plannerCancelFlag={true} />}
                 </div>
               ) : null
             })
@@ -76,7 +76,7 @@ const SlotUpdatePage = async ({ params }: SlotUpdatePageProps) => {
           {/* the waitlist, in the order in which places are given */}
           {waitlistedBookings.map((booking, index) => (
             <div className="mt-4" key={booking.id}>
-              <BookingItem booking={{ ...booking, waitlistPosition: index + 1 }} />
+              <BookingItem booking={{ ...booking, waitlistPosition: index + 1 }} plannerCancelFlag={true} />
             </div>
           ))}
         </div>

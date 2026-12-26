@@ -456,6 +456,7 @@ Only one server can use port 3000. Locally, stop either `npm run dev` or the PM2
 
 | Version | Change |
 | ------- | ------ |
+| GBS-0026 | planners cancel a booking or waitlist entry for a participant (Programm bearbeiten > slot), e.g. after cancelling in person; like a cancellation by the participant, a free place goes to the waitlist |
 | GBS-0025 | reservations per slot (places booked outside the system, count as occupied); waitlist: a full slot can be booked on the waitlist, a free place (cancellation, more capacity, fewer reservations) goes to the first on the waitlist until the slot starts, with the new email `waitlist-promoted`; booking, cancelling and slot updates lock the slot row. New columns `Slot.reservations`, `Slot.totalWaitlisted`, `Booking.promotedAt`, status `WAITLISTED` (prisma db push) |
 | GBS-0024 | sign-in checkbox "Auf diesem Gerät eingeloggt bleiben" (default off): with it 30 days without activity, else a browser-session cookie and 2 hours without activity; sign-up always gives a short session. New column `Session.persistent` (prisma db push) |
 | GBS-0023 | slot boxes for booking: line "Auslastung" only once someone has booked and a capacity is set; planner view unchanged |

@@ -958,5 +958,21 @@
     "ERROR-invalid-content": "Der Text konnte nicht gelesen werden",
     "ERROR-missing-required": "Diese Pflichtangaben fehlen im Text: {items}",
     "ERROR-unknown-type": "Unbekannte E-Mail"
+  },
+  "BookingCancelByPlannerButton": {
+    "cancel": "Stornieren",
+    "title": "Buchung stornieren",
+    "description": "Für {username}, z. B. nach einer persönlichen Absage. Ein frei werdender Platz geht an den Nächsten auf der Warteliste.",
+    "cancel-reason": "Stornierungsgrund",
+    "cancel-reason-placeholder": "Persönlich beim Studio abgesagt",
+    "confirm": "Buchung stornieren"
+  },
+  "cancelBookingByPlanner": {
+    "ERROR-Not-authorized": "Nicht zugriffsberechtigt",
+    "ERROR-slot-in-the-past": "Buchungen vergangener Kurseinheiten können nicht storniert werden.",
+    "ERROR-booking-already-cancelled": "Diese Buchung ist bereits storniert.",
+    "default-reason": "Persönlich beim Studio abgesagt",
+    "SUCCESS-cancelled": "Buchung storniert",
+    "SUCCESS-cancelled-promoted": "Buchung storniert. Von der Warteliste nachgerückt: {username}"
   }
 }

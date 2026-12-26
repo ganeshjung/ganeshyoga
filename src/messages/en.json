@@ -963,5 +963,21 @@
     "ERROR-invalid-content": "The text could not be read",
     "ERROR-missing-required": "These required items are missing in the text: {items}",
     "ERROR-unknown-type": "Unknown email"
+  },
+  "BookingCancelByPlannerButton": {
+    "cancel": "Cancel",
+    "title": "Cancel booking",
+    "description": "For {username}, e.g. if they cancelled in person. A place that becomes free goes to the next on the waitlist.",
+    "cancel-reason": "Reason for cancellation",
+    "cancel-reason-placeholder": "Cancelled in person at the studio",
+    "confirm": "Cancel booking"
+  },
+  "cancelBookingByPlanner": {
+    "ERROR-Not-authorized": "Not authorized",
+    "ERROR-slot-in-the-past": "Bookings of past slots cannot be cancelled.",
+    "ERROR-booking-already-cancelled": "This booking is already cancelled.",
+    "default-reason": "Cancelled in person at the studio",
+    "SUCCESS-cancelled": "Booking cancelled",
+    "SUCCESS-cancelled-promoted": "Booking cancelled. Moved up from the waitlist: {username}"
   }
 }

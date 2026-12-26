@@ -5,6 +5,7 @@ import { setCookieByKey } from "@/actions/cookies"
 import { ActionState, fromErrorToActionState, toActionState } from "@/components/form/utils/to-action-state"
 import { setSessionCookie } from "@/features/auth/utils/session-cookie"
 import { isSingleOrganizationMode } from "@/features/configuration/queries/is-single-organization-mode"
+import { applyNewsletterRequest } from "@/features/newsletter/utils/apply-newsletter-request"
 import { getSingleOrganization } from "@/features/organization/queries/get-single-organization"
 import { toSlotId } from "@/features/slot/utils/to-slot-id"
 import { redirect } from "@/i18n/navigation"
@@ -47,6 +48,8 @@ export const emailVerification = async (_actionState: ActionState, formData: For
       where: { id: user.id },
       data: { emailVerified: true },
     })
+    // newsletter box ticked at sign-up: subscribe now that the address is confirmed
+    await applyNewsletterRequest(user.id)
 
     if (isSingleOrganizationMode()) {
       const organization = await getSingleOrganization()

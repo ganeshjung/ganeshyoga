@@ -7,7 +7,9 @@ import { FieldError } from "@/components/form/field-error"
 import { Form } from "@/components/form/form"
 import { SubmitButton } from "@/components/form/submit-button"
 import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { signUp } from "../actions/sign-up"
 
 type SignUpFormProps = {
@@ -42,6 +44,18 @@ const SignUpForm = ({ searchParams }: SignUpFormProps) => {
         type="password"
       />
       <FieldError actionState={actionState} name="password" />
+      <div className="flex items-start gap-x-2 my-1">
+        <Checkbox
+          id="newsletter"
+          name="newsletter"
+          value="on"
+          className="mt-0.5"
+          defaultChecked={actionState.payload?.get("newsletter") === "on"}
+        />
+        <Label htmlFor="newsletter" className="leading-snug">
+          {t("newsletter")}
+        </Label>
+      </div>
       {/* <Input
         name="confirmPassword"
         placeholder="Confirm Password"

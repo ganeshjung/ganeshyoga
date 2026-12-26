@@ -36,6 +36,11 @@ export const signUp = async (_actionState: ActionState, formData: FormData) => {
       .min(6, { message: t("MESSAGE-Password-length-at-least-6-characters") })
       .max(191),
     slotId: z.string().optional().transform(toSlotId),
+    // newsletter box, sent as "on" when ticked; the subscription follows the email verification
+    newsletter: z
+      .string()
+      .optional()
+      .transform((value) => value === "on"),
     // confirmPassword: z.string().min(6).max(191),
   })
   // .superRefine(({ password, confirmPassword }, ctx) => {
@@ -49,7 +54,7 @@ export const signUp = async (_actionState: ActionState, formData: FormData) => {
   // })
   let outerSlotId = ""
   try {
-    const { username, email, password, slotId } = signUpSchema.parse(Object.fromEntries(formData))
+    const { username, email, password, slotId, newsletter } = signUpSchema.parse(Object.fromEntries(formData))
 
     outerSlotId = slotId
     const passwordHash = await hashPassword(password)
@@ -58,6 +63,7 @@ export const signUp = async (_actionState: ActionState, formData: FormData) => {
         username,
         email,
         passwordHash,
+        newsletterRequestedAt: newsletter ? new Date() : null,
       },
     })
 
@@ -87,7 +93,7 @@ export const signUp = async (_actionState: ActionState, formData: FormData) => {
 
     const verificationCode = await generateEmailVerificationCode(user.id, email)
     const verificationLink = getBaseUrl() + emailVerificationLinkPath(user.id, user.email, verificationCode, slotId)
-    await sendEmailVerification(user.username, user.email, verificationLink, verificationCode)
+    await sendEmailVerification(user.username, user.email, verificationLink, verificationCode, newsletter)
 
     const sessionToken = generateRandomToken()
     // short session after sign-up; "eingeloggt bleiben" is offered only at sign-in

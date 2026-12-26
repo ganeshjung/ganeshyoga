@@ -21,7 +21,13 @@ export const emailVerificationResend = async (_actionState: ActionState, formDat
     const verificationLink =
       getBaseUrl() +
       emailVerificationLinkPath(user.id, user.email, verificationCode, toSlotId(formData.get("slotId") as string))
-    const result = await sendEmailVerification(user.username, user.email, verificationLink, verificationCode)
+    const result = await sendEmailVerification(
+      user.username,
+      user.email,
+      verificationLink,
+      verificationCode,
+      !!user.newsletterRequestedAt,
+    )
 
     if (result.error) {
       return toActionState("ERROR", t("ERROR-Failed-to-send-verification-email"))

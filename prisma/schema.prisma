@@ -128,6 +128,9 @@ model User {
   username     String    @unique
   email        String    @unique
   emailVerified Boolean @default(false)
+  // newsletter box ticked at sign-up (consent time); the subscription at MailerLite is
+  // made once the email address is verified
+  newsletterRequestedAt DateTime?
   passwordHash String
   sessions     Session[]
   emailVerificationTokens EmailVerificationToken[]

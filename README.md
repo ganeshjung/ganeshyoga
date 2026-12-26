@@ -82,6 +82,10 @@ GBS_SINGLE_ORG="true"
 
 # Production domain, used for links in emails and the web app manifest (no trailing slash)
 NEXT_PUBLIC_BASE_URL="https://your-domain.de"
+
+# Newsletter (MailerLite > Integrations > API). Without them the newsletter features are off.
+MAILERLITE_API_TOKEN="eyJ#################"
+MAILERLITE_GROUP_ID="1234567890"
 ```
 
 Notes:
@@ -456,6 +460,7 @@ Only one server can use port 3000. Locally, stop either `npm run dev` or the PM2
 
 | Version | Change |
 | ------- | ------ |
+| GBS-0028 | newsletter via MailerLite: box at sign-up (subscribed once the email is verified, the verification email says that the code also confirms the newsletter), on/off under Profil with the state from MailerLite. New column `User.newsletterRequestedAt` (prisma db push), new env `MAILERLITE_API_TOKEN`, `MAILERLITE_GROUP_ID` |
 | GBS-0027 | utilization chip of a full slot says "Warteliste" instead of "voll" |
 | GBS-0026 | planners cancel a booking or waitlist entry for a participant (Programm bearbeiten > slot), e.g. after cancelling in person; like a cancellation by the participant, a free place goes to the waitlist |
 | GBS-0025 | reservations per slot (places booked outside the system, count as occupied); waitlist: a full slot can be booked on the waitlist, a free place (cancellation, more capacity, fewer reservations) goes to the first on the waitlist until the slot starts, with the new email `waitlist-promoted`; booking, cancelling and slot updates lock the slot row. New columns `Slot.reservations`, `Slot.totalWaitlisted`, `Booking.promotedAt`, status `WAITLISTED` (prisma db push) |

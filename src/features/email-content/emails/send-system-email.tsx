@@ -1,7 +1,7 @@
 import { getLocale } from "next-intl/server"
 import { fromEmailAddress, resend } from "@/lib/resend"
 import { EmailType, toEmailLocale } from "../definitions"
-import { fillPlaceholders } from "../document"
+import { EmailBlock, fillPlaceholders } from "../document"
 import { getEmailContent } from "../queries/get-email-content"
 import { resolveEmailOrganization } from "../queries/resolve-email-organization"
 import { EmailDocument, EmailRenderValues } from "../render"
@@ -13,6 +13,8 @@ type SendSystemEmailArgs = {
   locale?: string
   variables: Record<string, string>
   links?: Record<string, string>
+  // blocks added after the studio's text, independent of its version (e.g. the newsletter note)
+  appendix?: EmailBlock[]
 }
 
 // Sends a system email with the studio's text (or the default text), see definitions.ts.
@@ -23,6 +25,7 @@ export const sendSystemEmail = async ({
   locale,
   variables,
   links = {},
+  appendix = [],
 }: SendSystemEmailArgs) => {
   const emailLocale = toEmailLocale(locale ?? (await getLocale()))
   const organization = await resolveEmailOrganization(organizationId)
@@ -37,6 +40,12 @@ export const sendSystemEmail = async ({
     from: fromEmailAddress(),
     to,
     subject: fillPlaceholders(subject, values.variables),
-    react: <EmailDocument doc={content} values={values} footer={organization?.name} />,
+    react: (
+      <EmailDocument
+        doc={{ ...content, content: [...content.content, ...appendix] }}
+        values={values}
+        footer={organization?.name}
+      />
+    ),
   })
 }

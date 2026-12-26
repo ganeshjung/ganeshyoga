@@ -620,7 +620,8 @@
     "slot-update-information-from-ganeshyoga-booking-system": "Slot update information from Ganeshyoga Booking System (GBS)"
   },
   "sendEmailVerification": {
-    "subject": "Verifification of your email address for Ganeshyoga Booking System (GBS)"
+    "subject": "Verifification of your email address for Ganeshyoga Booking System (GBS)",
+    "newsletter-note": "By confirming you also subscribe to our newsletter. You can unsubscribe at any time via the link in the newsletter or under \"Profile\"."
   },
   "Sidebar": {
     "home": "Home",
@@ -660,7 +661,8 @@
     "name-placeholder": "Username",
     "email-placeholder": "Email",
     "password-placeholder": "Password",
-    "register": "Register"
+    "register": "Register",
+    "newsletter": "I would like to receive the Ganeshyoga newsletter. I can unsubscribe at any time, e.g. via the link in the newsletter or under \"Profile\"."
   },
   "SignUpPage": {
     "title": "Register",
@@ -979,5 +981,16 @@
     "default-reason": "Cancelled in person at the studio",
     "SUCCESS-cancelled": "Booking cancelled",
     "SUCCESS-cancelled-promoted": "Booking cancelled. Moved up from the waitlist: {username}"
+  },
+  "NewsletterCard": {
+    "title": "Newsletter",
+    "description": "News, classes and events from Ganeshyoga by email.",
+    "subscribe": "I would like to receive the newsletter",
+    "unavailable": "The newsletter status cannot be retrieved right now. Please try again later."
+  },
+  "updateNewsletterSubscription": {
+    "ERROR-unavailable": "The newsletter is not reachable right now. Please try again later.",
+    "SUCCESS-subscribed": "You are subscribed to the newsletter.",
+    "SUCCESS-unsubscribed": "You are unsubscribed from the newsletter."
   }
 }
